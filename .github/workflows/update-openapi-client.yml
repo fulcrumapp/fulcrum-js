@@ -1,8 +1,6 @@
 name: Update OpenAPI client
 
 on:
-  schedule:
-    - cron: "0 8 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -15,25 +13,21 @@ concurrency:
 
 jobs:
   update:
+    # Disabled until the OpenAPI client regeneration and photos.upload mismatch are resolved and setup-java is restored.
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22.14.0"
           cache: yarn
-
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
 
       - name: Install Yarn
         run: npm install --global yarn@1.22.22 --ignore-scripts
