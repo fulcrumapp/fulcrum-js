@@ -23,5 +23,9 @@ export interface GroupCreateRequestGroup {
      * Optional description of the group
      */
     'description'?: string;
+    /**
+     * Whether to create a managed group. An explicit value overrides the default. When omitted, the group is managed only if SAML is enabled for the organization\'s subscription and the organization has a configured domain. The subscription\'s effective SAML setting includes its plan default.
+     */
+    'is_managed'?: boolean;
 }
 

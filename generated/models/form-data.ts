@@ -21,9 +21,9 @@ import type { FormElement } from './form-element.js';
 import type { StatusField } from './status-field.js';
 
 /**
- * The form object with common properties and metadata. Additional form properties may also be returned by the API.
+ * Form object returned by the Forms API. Properties may be omitted in basic-info responses; detailed responses may include additional form properties.
  */
-export interface FormResponseForm {
+export interface FormData {
     [key: string]: any;
 
     /**
@@ -59,5 +59,9 @@ export interface FormResponseForm {
     'auto_assign'?: boolean;
     'projects_enabled'?: boolean;
     'assignment_enabled'?: boolean;
+    /**
+     * Effective Audio FastFill access for this form. True only when the saved setting, organization preference, and subscription entitlement allow access; otherwise false. Omitted when `basic_info=true`.
+     */
+    'fastfill_audio_enabled'?: boolean;
 }
 

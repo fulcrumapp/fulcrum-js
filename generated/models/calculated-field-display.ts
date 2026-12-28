@@ -19,7 +19,7 @@
  */
 export interface CalculatedFieldDisplay {
     /**
-     * Calculated value display style
+     * Calculated value display style. Use `text` for text results; `string` is the OpenAPI/JSON Schema type, not a supported style.
      */
     'style': CalculatedFieldDisplayStyleEnum;
     /**
@@ -29,10 +29,10 @@ export interface CalculatedFieldDisplay {
 }
 
 export enum CalculatedFieldDisplayStyleEnum {
+    Text = 'text',
     Number = 'number',
-    Currency = 'currency',
     Date = 'date',
-    String = 'string'
+    Currency = 'currency'
 }
 
 

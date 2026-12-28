@@ -73,7 +73,7 @@ export interface RecordHistoryItem {
      */
     'client_updated_at'?: string;
     /**
-     * Display name of user who created the record
+     * Display name of user who created the record; null if the member has not accessed the organization.
      */
     'created_by'?: string;
     /**
@@ -81,7 +81,7 @@ export interface RecordHistoryItem {
      */
     'created_by_id'?: string;
     /**
-     * Display name of user who last updated the record
+     * Display name of user who last updated the record; null if the member has not accessed the organization.
      */
     'updated_by'?: string;
     /**
@@ -89,7 +89,7 @@ export interface RecordHistoryItem {
      */
     'updated_by_id'?: string;
     /**
-     * Display name of assigned user
+     * Display name of assigned user; null if the member has not accessed the organization.
      */
     'assigned_to'?: string;
     /**
@@ -168,7 +168,7 @@ export interface RecordHistoryItem {
      */
     'history_changed_by_id'?: string;
     /**
-     * Display name of user who made this change
+     * Display name of user who made this change; null if the member has not accessed the organization.
      */
     'history_changed_by'?: string;
     /**

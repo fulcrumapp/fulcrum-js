@@ -52,7 +52,7 @@ export interface Sketch {
      */
     'file_size'?: number;
     /**
-     * Display name of the user who created the sketch
+     * Display name of the user who created the sketch; null if the member has not accessed the organization.
      */
     'created_by'?: string;
     /**
@@ -60,7 +60,7 @@ export interface Sketch {
      */
     'created_by_id'?: string;
     /**
-     * Display name of the user who last updated the sketch
+     * Display name of the user who last updated the sketch; null if the member has not accessed the organization.
      */
     'updated_by'?: string;
     /**

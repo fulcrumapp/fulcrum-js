@@ -76,7 +76,7 @@ export interface Signature {
      */
     'updated_at'?: string;
     /**
-     * Display name of the user who created the signature
+     * Display name of the user who created the signature; null if the member has not accessed the organization.
      */
     'created_by'?: string;
     /**
@@ -84,7 +84,7 @@ export interface Signature {
      */
     'created_by_id'?: string;
     /**
-     * Display name of the user who last updated the signature
+     * Display name of the user who last updated the signature; null if the member has not accessed the organization.
      */
     'updated_by'?: string;
     /**

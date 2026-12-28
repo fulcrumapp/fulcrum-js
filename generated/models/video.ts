@@ -64,7 +64,7 @@ export interface Video {
      */
     'updated_at'?: string;
     /**
-     * Display name of the user who created the video
+     * Display name of the user who created the video; null if the member has not accessed the organization.
      */
     'created_by'?: string;
     /**
@@ -72,7 +72,7 @@ export interface Video {
      */
     'created_by_id'?: string;
     /**
-     * Display name of the user who last updated the video
+     * Display name of the user who last updated the video; null if the member has not accessed the organization.
      */
     'updated_by'?: string;
     /**

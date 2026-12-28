@@ -36,7 +36,13 @@ import type { AttachmentsResponse } from '../models/index.js';
 // @ts-ignore
 import type { AudiosResponse } from '../models/index.js';
 // @ts-ignore
+import type { AuthorizationListResponse } from '../models/index.js';
+// @ts-ignore
 import type { AuthorizationRequest } from '../models/index.js';
+// @ts-ignore
+import type { AuthorizationResponse } from '../models/index.js';
+// @ts-ignore
+import type { AuthorizationValidationErrorResponse } from '../models/index.js';
 // @ts-ignore
 import type { BadRequestResponse } from '../models/index.js';
 // @ts-ignore
@@ -60,6 +66,16 @@ import type { CreateGroup201Response } from '../models/index.js';
 // @ts-ignore
 import type { CreateReportTemplate422Response } from '../models/index.js';
 // @ts-ignore
+import type { ExportListResponse } from '../models/index.js';
+// @ts-ignore
+import type { ExportRequest } from '../models/index.js';
+// @ts-ignore
+import type { ExportResponse } from '../models/index.js';
+// @ts-ignore
+import type { FormHistoryResponse } from '../models/index.js';
+// @ts-ignore
+import type { FormListResponse } from '../models/index.js';
+// @ts-ignore
 import type { FormRequest } from '../models/index.js';
 // @ts-ignore
 import type { FormResponse } from '../models/index.js';
@@ -67,6 +83,14 @@ import type { FormResponse } from '../models/index.js';
 import type { FormValidationErrorResponse } from '../models/index.js';
 // @ts-ignore
 import type { GetAllAttachments401Response } from '../models/index.js';
+// @ts-ignore
+import type { GetAllGroups200Response } from '../models/index.js';
+// @ts-ignore
+import type { GetAllRecordSeries200Response } from '../models/index.js';
+// @ts-ignore
+import type { GetSingleGroup200Response } from '../models/index.js';
+// @ts-ignore
+import type { GetSingleRecordSeries200Response } from '../models/index.js';
 // @ts-ignore
 import type { GroupCreateRequest } from '../models/index.js';
 // @ts-ignore
@@ -84,13 +108,23 @@ import type { MembershipCreateRequest } from '../models/index.js';
 // @ts-ignore
 import type { MembershipDeleteRequest } from '../models/index.js';
 // @ts-ignore
+import type { MembershipListResponse } from '../models/index.js';
+// @ts-ignore
+import type { MembershipResponse } from '../models/index.js';
+// @ts-ignore
 import type { MembershipUpdateRequest } from '../models/index.js';
 // @ts-ignore
 import type { PermissionChangeRequest } from '../models/index.js';
 // @ts-ignore
+import type { PhotoUploadValidationErrorResponse } from '../models/index.js';
+// @ts-ignore
 import type { PhotosResponse } from '../models/index.js';
 // @ts-ignore
+import type { ProjectListResponse } from '../models/index.js';
+// @ts-ignore
 import type { ProjectRequest } from '../models/index.js';
+// @ts-ignore
+import type { ProjectResponse } from '../models/index.js';
 // @ts-ignore
 import type { QueryRequest } from '../models/index.js';
 // @ts-ignore
@@ -131,6 +165,10 @@ import type { SingleVideoResponse } from '../models/index.js';
 import type { SketchesResponse } from '../models/index.js';
 // @ts-ignore
 import type { UnauthorizedResponse } from '../models/index.js';
+// @ts-ignore
+import type { UpdateReportTemplateRequest } from '../models/index.js';
+// @ts-ignore
+import type { UserResponse } from '../models/index.js';
 // @ts-ignore
 import type { VideosResponse } from '../models/index.js';
 // @ts-ignore
@@ -709,7 +747,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * Activity by a login-enabled member who has not yet accessed the organization is excluded. Activity recorded before access remains hidden if that membership is removed before the member accesses the organization.
          * @summary Get a list of audit logs
          * @param {string} [source] Valid options include: &#x60;export&#x60;, &#x60;data_export&#x60;, &#x60;membership&#x60;, &#x60;layer&#x60;, &#x60;project&#x60;, &#x60;audit_log&#x60;, &#x60;role&#x60;, &#x60;form&#x60;, &#x60;data_share&#x60;, &#x60;classification_set&#x60;, &#x60;authorization&#x60;, &#x60;choice_list&#x60;, &#x60;import&#x60;, &#x60;organization&#x60;, &#x60;workflow&#x60;, &#x60;webhook&#x60;
          * @param {string} [activity] The available actions vary by log type but a complete list of valid actions includes: &#x60;update&#x60;, &#x60;create&#x60;, &#x60;permission_update&#x60;, &#x60;download&#x60;, &#x60;delete&#x60;, &#x60;reset&#x60;, &#x60;share_enabled&#x60;, &#x60;share_disabled&#x60;, &#x60;update_credit_card&#x60;, &#x60;plan_change&#x60;, &#x60;billing_emails_change&#x60;, &#x60;update_storage&#x60;, &#x60;add_credit&#x60;, &#x60;change_default&#x60;.
@@ -790,7 +828,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * Activity by a login-enabled member who has not yet accessed the organization is hidden and returns 404. Activity recorded before access remains hidden if that membership is removed before the member accesses the organization.
          * @summary Get an audit log
          * @param {string} auditLogId Audit Log ID
          * @param {string} [accept] 
@@ -831,7 +869,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * A login-enabled member must access the organization before another user can create an authorization for them. This restriction does not apply to non-login system users.
          * @summary Create an authorization
          * @param {string} [accept] 
          * @param {string} [contentType] 
@@ -875,7 +913,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * For a member who has not yet accessed the organization, user_name and usage details in the response are null.
          * @summary Delete an authorization
          * @param {string} authorizationId Authorization ID
          * @param {string} [accept] 
@@ -916,7 +954,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * For members who have not yet accessed the organization, user_name and usage details are null. Sorting by last_used_at places hidden and null activity after visible activity in both directions.
          * @summary Get a list of authorizations
          * @param {number} [page] The page number requested
          * @param {number} [perPage] Number of items per page
@@ -963,7 +1001,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * For a member who has not yet accessed the organization, user_name and usage details are null.
          * @summary Get an authorization
          * @param {string} authorizationId Authorization ID
          * @param {string} [accept] 
@@ -1004,7 +1042,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * For a member who has not yet accessed the organization, user_name and usage details in the response are null.
          * @summary Update Authorization
          * @param {string} authorizationId Authorization ID
          * @param {string} [accept] 
@@ -1052,7 +1090,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
          * @summary Close Changeset
          * @param {string} changesetId Changeset ID
          * @param {string} [accept] 
@@ -1097,7 +1135,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
          * @summary Create a changeset
          * @param {string} [accept] 
          * @param {string} [contentType] 
@@ -1141,7 +1179,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
          * @summary Get a list of changesets
          * @param {number} [page] The page number requested
          * @param {number} [perPage] Number of items per page
@@ -1188,7 +1226,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
          * @summary Get a changeset
          * @param {string} changesetId Changeset ID
          * @param {string} [accept] 
@@ -1229,7 +1267,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
          * @summary Update Changeset
          * @param {string} changesetId Changeset ID
          * @param {string} [accept] 
@@ -1886,15 +1924,16 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * A newly created member\'s names, sign-in, image and device details remain hidden until the member personally accesses the organization in the web app.
          * @summary Create a membership
          * @param {string} [accept] 
          * @param {string} [contentType] 
+         * @param {boolean} [associations] Set to true to include the member\&#39;s layer_ids, project_ids, and form_ids in the response.
          * @param {MembershipCreateRequest} [membershipCreateRequest] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        createMembership: async (accept?: string, contentType?: string, membershipCreateRequest?: MembershipCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        createMembership: async (accept?: string, contentType?: string, associations?: boolean, membershipCreateRequest?: MembershipCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v2/memberships.json`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -1909,6 +1948,10 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
 
             // authentication ApiToken required
             await setApiKeyToObject(localVarHeaderParameter, "X-ApiToken", configuration)
+
+            if (associations !== undefined) {
+                localVarQueryParameter['associations'] = associations;
+            }
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json';
@@ -1930,7 +1973,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * The server ignores client-supplied protection fields. Creating a copy of a protected template produces an editable template.
          * @summary Create a report template
          * @param {ReportTemplateRequest} [reportTemplateRequest] 
          * @param {*} [options] Override http request option.
@@ -2092,14 +2135,15 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * Before a member accesses the organization, names, sign-in, image and device details in the response are null.
          * @summary Delete a membership
          * @param {string} membershipId The ID of the member
+         * @param {boolean} [associations] Set to true to include the member\&#39;s layer_ids, project_ids, and form_ids in the response.
          * @param {MembershipDeleteRequest} [membershipDeleteRequest] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deleteMembership: async (membershipId: string, membershipDeleteRequest?: MembershipDeleteRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        deleteMembership: async (membershipId: string, associations?: boolean, membershipDeleteRequest?: MembershipDeleteRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'membershipId' is not null or undefined
             assertParamExists('deleteMembership', 'membershipId', membershipId)
             const localVarPath = `/v2/memberships/{membership_id}.json`
@@ -2117,6 +2161,10 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
 
             // authentication ApiToken required
             await setApiKeyToObject(localVarHeaderParameter, "X-ApiToken", configuration)
+
+            if (associations !== undefined) {
+                localVarQueryParameter['associations'] = associations;
+            }
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json';
@@ -2200,6 +2248,166 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             if (accept != null) {
                 localVarHeaderParameter['Accept'] = String(accept);
             }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Trigger a data export. The export is processed asynchronously: the response returns immediately, so poll Get an export until `state` is `completed` (or `failed`), then download the file from the `file` URL.
+         * @summary Create an export
+         * @param {ExportRequest} exportRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        exportsCreate: async (exportRequest: ExportRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'exportRequest' is not null or undefined
+            assertParamExists('exportsCreate', 'exportRequest', exportRequest)
+            const localVarPath = `/v2/exports`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiToken required
+            await setApiKeyToObject(localVarHeaderParameter, "X-ApiToken", configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(exportRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Cancel a running export. The export is marked as `failed` and returned in the response.
+         * @summary Cancel an export
+         * @param {string} exportId The unique identifier of the export.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        exportsDelete: async (exportId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'exportId' is not null or undefined
+            assertParamExists('exportsDelete', 'exportId', exportId)
+            const localVarPath = `/v2/exports/{export_id}`
+                .replace('{export_id}', encodeURIComponent(String(exportId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiToken required
+            await setApiKeyToObject(localVarHeaderParameter, "X-ApiToken", configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Retrieve an export. When `state` is `completed`, the `file` attribute contains a download URL for the exported file.
+         * @summary Get an export
+         * @param {string} exportId The unique identifier of the export.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        exportsGet: async (exportId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'exportId' is not null or undefined
+            assertParamExists('exportsGet', 'exportId', exportId)
+            const localVarPath = `/v2/exports/{export_id}`
+                .replace('{export_id}', encodeURIComponent(String(exportId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiToken required
+            await setApiKeyToObject(localVarHeaderParameter, "X-ApiToken", configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * List the data exports you have created. Exports expire 7 days after they are created, and expired exports are not returned.
+         * @summary List exports
+         * @param {boolean} [newestFirst] If present, exports are sorted newest first.
+         * @param {number} [page] The page number requested.
+         * @param {number} [perPage] The number of items to return per page (maximum 20).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        exportsList: async (newestFirst?: boolean, page?: number, perPage?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v2/exports`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiToken required
+            await setApiKeyToObject(localVarHeaderParameter, "X-ApiToken", configuration)
+
+            if (newestFirst !== undefined) {
+                localVarQueryParameter['newest_first'] = newestFirst;
+            }
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (perPage !== undefined) {
+                localVarQueryParameter['per_page'] = perPage;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -2499,7 +2707,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * Update an existing form. Fetch the form first, make your changes, and submit the updated `form` object with its name and elements. Include all existing elements you want to keep: elements omitted from the submitted list are removed. The response returns the updated form, or validation errors if the update is invalid.
          * @summary Update Form
          * @param {string} formId Form ID
          * @param {string} [accept] 
@@ -2662,11 +2870,11 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * With associations=true, each group\'s created_by preserves resource_id but returns null first_name, last_name and email for a human member who has not personally accessed this organization.
          * @summary Get a list of groups
          * @param {string} [page] 
          * @param {string} [perPage] 
-         * @param {boolean} [associations] Set to &#x60;true&#x60; in order to see each group\&#39;s assigned &#x60;member_ids&#x60;, &#x60;layer_ids&#x60;, &#x60;project_ids&#x60; and &#x60;form_ids&#x60;
+         * @param {boolean} [associations] Set to &#x60;true&#x60; to include assigned &#x60;member_ids&#x60;, &#x60;layer_ids&#x60;, &#x60;project_ids&#x60;, &#x60;form_ids&#x60; and the privacy-aware &#x60;created_by&#x60; profile.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -2761,6 +2969,49 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             if (accept != null) {
                 localVarHeaderParameter['Accept'] = String(accept);
             }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns accessible record series with pagination metadata. Creator and editor objects are independently null for human members who have not personally accessed this organization; visible users keep the existing object representation.
+         * @summary Get a list of record series
+         * @param {number} [page] 
+         * @param {number} [perPage] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAllRecordSeries: async (page?: number, perPage?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v2/record_series.json`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiToken required
+            await setApiKeyToObject(localVarHeaderParameter, "X-ApiToken", configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (perPage !== undefined) {
+                localVarQueryParameter['per_page'] = perPage;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -2866,7 +3117,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * When resource is members, each membership\'s user and avatar are null until that member accesses the organization; email and role_name remain available. Name and device filters do not match unconfirmed members.
          * @summary Get Group Resource
          * @param {string} groupId Group ID
          * @param {string} resource One of &#x60;members&#x60;, &#x60;projects&#x60;, &#x60;layers&#x60; or &#x60;forms&#x60;
@@ -3009,11 +3260,11 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * With associations=true, created_by preserves resource_id but returns null first_name, last_name and email for a human member who has not personally accessed this organization.
          * @summary Get a group
          * @param {string} groupId Group ID
          * @param {string} [accept] 
-         * @param {boolean} [associations] Set to &#x60;true&#x60; in order to see each group\&#39;s assigned &#x60;member_ids&#x60;, &#x60;layer_ids&#x60;, &#x60;project_ids&#x60; and &#x60;form_ids&#x60;
+         * @param {boolean} [associations] Set to &#x60;true&#x60; to include assigned &#x60;member_ids&#x60;, &#x60;layer_ids&#x60;, &#x60;project_ids&#x60;, &#x60;form_ids&#x60; and the privacy-aware &#x60;created_by&#x60; profile.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -3045,6 +3296,43 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             if (accept != null) {
                 localVarHeaderParameter['Accept'] = String(accept);
             }
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Creator and editor objects are independently null for human members who have not personally accessed this organization; visible users keep the existing object representation.
+         * @summary Get a record series
+         * @param {string} recordSeriesId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSingleRecordSeries: async (recordSeriesId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'recordSeriesId' is not null or undefined
+            assertParamExists('getSingleRecordSeries', 'recordSeriesId', recordSeriesId)
+            const localVarPath = `/v2/record_series/{record_series_id}.json`
+                .replace('{record_series_id}', encodeURIComponent(String(recordSeriesId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiToken required
+            await setApiKeyToObject(localVarHeaderParameter, "X-ApiToken", configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
@@ -3398,18 +3686,22 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * Before a new member personally accesses the organization in the web app, names, sign-in, image and device details are null. API or mobile access alone does not confirm the membership. Searches by name or managed user name and device filters do not match unconfirmed members; email and role searches remain available.
          * @summary Get a list of memberships
          * @param {string} [formId] Limit members to a specific Form
          * @param {string} [projectId] Limit members to a specific Project
          * @param {string} [layerId] Limit members to a specific Layer
+         * @param {string} [deviceInfo] Provide any non-empty value to include recent device information. The value is null for an unconfirmed member.
+         * @param {string} [editingInfo] Include editing information. is_editable is false for an unconfirmed member.
+         * @param {string} [managedInfo] Provide any non-empty value to include is_managed.
          * @param {number} [page] The page number requested
          * @param {number} [perPage] Number of items per page
          * @param {string} [accept] 
+         * @param {boolean} [associations] Set to true to include the member\&#39;s layer_ids, project_ids, and form_ids in the response.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        membershipsGetAll: async (formId?: string, projectId?: string, layerId?: string, page?: number, perPage?: number, accept?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        membershipsGetAll: async (formId?: string, projectId?: string, layerId?: string, deviceInfo?: string, editingInfo?: string, managedInfo?: string, page?: number, perPage?: number, accept?: string, associations?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v2/memberships.json`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -3437,12 +3729,28 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
                 localVarQueryParameter['layer_id'] = layerId;
             }
 
+            if (deviceInfo !== undefined) {
+                localVarQueryParameter['device_info'] = deviceInfo;
+            }
+
+            if (editingInfo !== undefined) {
+                localVarQueryParameter['editing_info'] = editingInfo;
+            }
+
+            if (managedInfo !== undefined) {
+                localVarQueryParameter['managed_info'] = managedInfo;
+            }
+
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
             }
 
             if (perPage !== undefined) {
                 localVarQueryParameter['per_page'] = perPage;
+            }
+
+            if (associations !== undefined) {
+                localVarQueryParameter['associations'] = associations;
             }
 
             localVarHeaderParameter['Accept'] = 'application/json';
@@ -3460,14 +3768,18 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * Before a member accesses the organization, names, sign-in, image and device details are null.
          * @summary Get a membership
          * @param {string} membershipId Membership ID
          * @param {string} [accept] 
+         * @param {string} [deviceInfo] Provide any non-empty value to include recent device information. The value is null for an unconfirmed member.
+         * @param {string} [editingInfo] Include editing information. is_editable is false for an unconfirmed member.
+         * @param {string} [managedInfo] Provide any non-empty value to include is_managed.
+         * @param {boolean} [associations] Set to true to include the member\&#39;s layer_ids, project_ids, and form_ids in the response.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        membershipsGetSingle: async (membershipId: string, accept?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        membershipsGetSingle: async (membershipId: string, accept?: string, deviceInfo?: string, editingInfo?: string, managedInfo?: string, associations?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'membershipId' is not null or undefined
             assertParamExists('membershipsGetSingle', 'membershipId', membershipId)
             const localVarPath = `/v2/memberships/{membership_id}.json`
@@ -3485,6 +3797,22 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
 
             // authentication ApiToken required
             await setApiKeyToObject(localVarHeaderParameter, "X-ApiToken", configuration)
+
+            if (deviceInfo !== undefined) {
+                localVarQueryParameter['device_info'] = deviceInfo;
+            }
+
+            if (editingInfo !== undefined) {
+                localVarQueryParameter['editing_info'] = editingInfo;
+            }
+
+            if (managedInfo !== undefined) {
+                localVarQueryParameter['managed_info'] = managedInfo;
+            }
+
+            if (associations !== undefined) {
+                localVarQueryParameter['associations'] = associations;
+            }
 
             localVarHeaderParameter['Accept'] = 'application/json';
 
@@ -3812,14 +4140,17 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * Upload a photo file to associate with a record.
+         * Upload a photo file to associate with a record using multipart/form-data with photo[access_key] and photo[file]. Let your HTTP client set the multipart Content-Type header and boundary. Supported formats are JPEG, PNG, GIF, TIFF, WebP, HEIC, and HEIF. The server detects the type from the actual file bytes rather than the filename, extension, or declared MIME type, and stores the detected content type. Unsupported content is rejected with a file validation error. A verified image with a valid new access key can create a photo. Uploading to an existing photo\'s access key requires update permission for that photo; an access key alone is not authorization. Both successful creation and authorized updates return 201 with photo metadata. Image processing occurs asynchronously.
          * @summary Upload a photo
+         * @param {string} photoAccessKey A client-generated UUID identifying the photo. A valid new access key creates a photo. Reusing an existing photo\\\&#39;s access key requires update permission for that photo; knowing its access key alone does not grant permission.
          * @param {string} [accept] 
-         * @param {string} [contentType] 
+         * @param {File} [photoFile] The image file bytes. Required when creating a new photo; an existing photo can retain its current file if this field is omitted. Supported formats are JPEG, PNG, GIF, TIFF, WebP, HEIC, and HEIF. The server detects the image type from the actual bytes, not the filename, extension, or declared multipart MIME type, and stores the detected content type. Non-image or unsupported content is rejected even if declared as an image.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        photosUpload: async (accept?: string, contentType?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        photosUpload: async (photoAccessKey: string, accept?: string, photoFile?: File, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'photoAccessKey' is not null or undefined
+            assertParamExists('photosUpload', 'photoAccessKey', photoAccessKey)
             const localVarPath = `/v2/photos.json`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -3831,21 +4162,29 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
+            const localVarFormParams = new ((configuration && configuration.formDataCtor) || FormData)();
 
             // authentication ApiToken required
             await setApiKeyToObject(localVarHeaderParameter, "X-ApiToken", configuration)
 
+
+            if (photoAccessKey !== undefined) { 
+                localVarFormParams.append('photo[access_key]', photoAccessKey as any);
+            }
+
+            if (photoFile !== undefined) { 
+                localVarFormParams.append('photo[file]', photoFile as any);
+            }
+            localVarHeaderParameter['Content-Type'] = 'multipart/form-data';
             localVarHeaderParameter['Accept'] = 'application/json';
 
             if (accept != null) {
                 localVarHeaderParameter['Accept'] = String(accept);
             }
-            if (contentType != null) {
-                localVarHeaderParameter['Content-Type'] = String(contentType);
-            }
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = localVarFormParams;
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -3857,11 +4196,12 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
          * @summary Create a project
          * @param {string} [accept] 
          * @param {string} [contentType] 
+         * @param {boolean} [associations] Set to true to include project_manager_id, group_ids, and member_ids in project responses.
          * @param {ProjectRequest} [projectRequest] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectsCreate: async (accept?: string, contentType?: string, projectRequest?: ProjectRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        projectsCreate: async (accept?: string, contentType?: string, associations?: boolean, projectRequest?: ProjectRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v2/projects.json`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -3876,6 +4216,10 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
 
             // authentication ApiToken required
             await setApiKeyToObject(localVarHeaderParameter, "X-ApiToken", configuration)
+
+            if (associations !== undefined) {
+                localVarQueryParameter['associations'] = associations;
+            }
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json';
@@ -3901,10 +4245,11 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
          * @summary Delete a project
          * @param {string} projectId Project ID
          * @param {string} [accept] 
+         * @param {boolean} [associations] Set to true to include project_manager_id, group_ids, and member_ids in project responses.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectsDelete: async (projectId: string, accept?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        projectsDelete: async (projectId: string, accept?: string, associations?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'projectId' is not null or undefined
             assertParamExists('projectsDelete', 'projectId', projectId)
             const localVarPath = `/v2/projects/{project_id}.json`
@@ -3923,6 +4268,10 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             // authentication ApiToken required
             await setApiKeyToObject(localVarHeaderParameter, "X-ApiToken", configuration)
 
+            if (associations !== undefined) {
+                localVarQueryParameter['associations'] = associations;
+            }
+
             localVarHeaderParameter['Accept'] = 'application/json';
 
             if (accept != null) {
@@ -3938,15 +4287,16 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * When project manager names are enabled, a pending manager is shown as \'Awaiting user\'.
          * @summary Get a list of projects
          * @param {number} [page] The page number requested
          * @param {number} [perPage] Number of items per page
          * @param {string} [accept] 
+         * @param {boolean} [associations] Set to true to include project_manager_id, group_ids, and member_ids in project responses.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectsGetAll: async (page?: number, perPage?: number, accept?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        projectsGetAll: async (page?: number, perPage?: number, accept?: string, associations?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v2/projects.json`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -3970,6 +4320,10 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
                 localVarQueryParameter['per_page'] = perPage;
             }
 
+            if (associations !== undefined) {
+                localVarQueryParameter['associations'] = associations;
+            }
+
             localVarHeaderParameter['Accept'] = 'application/json';
 
             if (accept != null) {
@@ -3985,14 +4339,15 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * When project manager names are enabled, a pending manager is shown as \'Awaiting user\'.
          * @summary Get a project
          * @param {string} projectId Project ID
          * @param {string} [accept] 
+         * @param {boolean} [associations] Set to true to include project_manager_id, group_ids, and member_ids in project responses.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectsGetSingle: async (projectId: string, accept?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        projectsGetSingle: async (projectId: string, accept?: string, associations?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'projectId' is not null or undefined
             assertParamExists('projectsGetSingle', 'projectId', projectId)
             const localVarPath = `/v2/projects/{project_id}.json`
@@ -4010,6 +4365,10 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
 
             // authentication ApiToken required
             await setApiKeyToObject(localVarHeaderParameter, "X-ApiToken", configuration)
+
+            if (associations !== undefined) {
+                localVarQueryParameter['associations'] = associations;
+            }
 
             localVarHeaderParameter['Accept'] = 'application/json';
 
@@ -4031,11 +4390,12 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
          * @param {string} projectId Project ID
          * @param {string} [accept] 
          * @param {string} [contentType] 
+         * @param {boolean} [associations] Set to true to include project_manager_id, group_ids, and member_ids in project responses.
          * @param {ProjectRequest} [projectRequest] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectsUpdate: async (projectId: string, accept?: string, contentType?: string, projectRequest?: ProjectRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        projectsUpdate: async (projectId: string, accept?: string, contentType?: string, associations?: boolean, projectRequest?: ProjectRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'projectId' is not null or undefined
             assertParamExists('projectsUpdate', 'projectId', projectId)
             const localVarPath = `/v2/projects/{project_id}.json`
@@ -4053,6 +4413,10 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
 
             // authentication ApiToken required
             await setApiKeyToObject(localVarHeaderParameter, "X-ApiToken", configuration)
+
+            if (associations !== undefined) {
+                localVarQueryParameter['associations'] = associations;
+            }
 
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json';
@@ -5594,14 +5958,15 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * You can use this to update parameters of a member, but this will not work if the member is apart of multiple organizations.
+         * You can use this to update parameters of a member, but this will not work if the member is a part of multiple organizations. Before a member accesses the organization, names, sign-in, image and device details in the response are null.
          * @summary Update a membership
          * @param {string} membershipId The ID of the member
+         * @param {boolean} [associations] Set to true to include the member\&#39;s layer_ids, project_ids, and form_ids in the response.
          * @param {MembershipUpdateRequest} [membershipUpdateRequest] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateMembership: async (membershipId: string, membershipUpdateRequest?: MembershipUpdateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateMembership: async (membershipId: string, associations?: boolean, membershipUpdateRequest?: MembershipUpdateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'membershipId' is not null or undefined
             assertParamExists('updateMembership', 'membershipId', membershipId)
             const localVarPath = `/v2/memberships/{membership_id}.json`
@@ -5620,6 +5985,10 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             // authentication ApiToken required
             await setApiKeyToObject(localVarHeaderParameter, "X-ApiToken", configuration)
 
+            if (associations !== undefined) {
+                localVarQueryParameter['associations'] = associations;
+            }
+
             localVarHeaderParameter['Content-Type'] = 'application/json';
             localVarHeaderParameter['Accept'] = 'application/json';
 
@@ -5634,14 +6003,14 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             };
         },
         /**
-         * 
+         * A protected report template permits a status-only update or a full update that leaves protected content unchanged. Attempts to change protected content are rejected with HTTP 403, including any status change in the same request. Client-supplied protection fields are ignored.
          * @summary Update Report Template
          * @param {string} id The id of the report
-         * @param {ReportTemplateRequest} [reportTemplateRequest] 
+         * @param {UpdateReportTemplateRequest} [updateReportTemplateRequest] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateReportTemplate: async (id: string, reportTemplateRequest?: ReportTemplateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateReportTemplate: async (id: string, updateReportTemplateRequest?: UpdateReportTemplateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('updateReportTemplate', 'id', id)
             const localVarPath = `/v2/report_templates/{id}.json`
@@ -5666,7 +6035,7 @@ export const DefaultApiAxiosParamCreator = function (configuration?: Configurati
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(reportTemplateRequest, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(updateReportTemplateRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -7036,7 +7405,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * Activity by a login-enabled member who has not yet accessed the organization is excluded. Activity recorded before access remains hidden if that membership is removed before the member accesses the organization.
          * @summary Get a list of audit logs
          * @param {string} [source] Valid options include: &#x60;export&#x60;, &#x60;data_export&#x60;, &#x60;membership&#x60;, &#x60;layer&#x60;, &#x60;project&#x60;, &#x60;audit_log&#x60;, &#x60;role&#x60;, &#x60;form&#x60;, &#x60;data_share&#x60;, &#x60;classification_set&#x60;, &#x60;authorization&#x60;, &#x60;choice_list&#x60;, &#x60;import&#x60;, &#x60;organization&#x60;, &#x60;workflow&#x60;, &#x60;webhook&#x60;
          * @param {string} [activity] The available actions vary by log type but a complete list of valid actions includes: &#x60;update&#x60;, &#x60;create&#x60;, &#x60;permission_update&#x60;, &#x60;download&#x60;, &#x60;delete&#x60;, &#x60;reset&#x60;, &#x60;share_enabled&#x60;, &#x60;share_disabled&#x60;, &#x60;update_credit_card&#x60;, &#x60;plan_change&#x60;, &#x60;billing_emails_change&#x60;, &#x60;update_storage&#x60;, &#x60;add_credit&#x60;, &#x60;change_default&#x60;.
@@ -7057,7 +7426,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * Activity by a login-enabled member who has not yet accessed the organization is hidden and returns 404. Activity recorded before access remains hidden if that membership is removed before the member accesses the organization.
          * @summary Get an audit log
          * @param {string} auditLogId Audit Log ID
          * @param {string} [accept] 
@@ -7071,7 +7440,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * A login-enabled member must access the organization before another user can create an authorization for them. This restriction does not apply to non-login system users.
          * @summary Create an authorization
          * @param {string} [accept] 
          * @param {string} [contentType] 
@@ -7079,28 +7448,28 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async authorizationsCreate(accept?: string, contentType?: string, authorizationRequest?: AuthorizationRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+        async authorizationsCreate(accept?: string, contentType?: string, authorizationRequest?: AuthorizationRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthorizationResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.authorizationsCreate(accept, contentType, authorizationRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.authorizationsCreate']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * For a member who has not yet accessed the organization, user_name and usage details in the response are null.
          * @summary Delete an authorization
          * @param {string} authorizationId Authorization ID
          * @param {string} [accept] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async authorizationsDelete(authorizationId: string, accept?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+        async authorizationsDelete(authorizationId: string, accept?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthorizationResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.authorizationsDelete(authorizationId, accept, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.authorizationsDelete']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * For members who have not yet accessed the organization, user_name and usage details are null. Sorting by last_used_at places hidden and null activity after visible activity in both directions.
          * @summary Get a list of authorizations
          * @param {number} [page] The page number requested
          * @param {number} [perPage] Number of items per page
@@ -7108,28 +7477,28 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async authorizationsGetAll(page?: number, perPage?: number, accept?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+        async authorizationsGetAll(page?: number, perPage?: number, accept?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthorizationListResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.authorizationsGetAll(page, perPage, accept, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.authorizationsGetAll']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * For a member who has not yet accessed the organization, user_name and usage details are null.
          * @summary Get an authorization
          * @param {string} authorizationId Authorization ID
          * @param {string} [accept] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async authorizationsGetSingle(authorizationId: string, accept?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+        async authorizationsGetSingle(authorizationId: string, accept?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthorizationResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.authorizationsGetSingle(authorizationId, accept, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.authorizationsGetSingle']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * For a member who has not yet accessed the organization, user_name and usage details in the response are null.
          * @summary Update Authorization
          * @param {string} authorizationId Authorization ID
          * @param {string} [accept] 
@@ -7138,14 +7507,14 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async authorizationsUpdate(authorizationId: string, accept?: string, contentType?: string, authorizationRequest?: AuthorizationRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+        async authorizationsUpdate(authorizationId: string, accept?: string, contentType?: string, authorizationRequest?: AuthorizationRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthorizationResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.authorizationsUpdate(authorizationId, accept, contentType, authorizationRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.authorizationsUpdate']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
          * @summary Close Changeset
          * @param {string} changesetId Changeset ID
          * @param {string} [accept] 
@@ -7160,7 +7529,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
          * @summary Create a changeset
          * @param {string} [accept] 
          * @param {string} [contentType] 
@@ -7175,7 +7544,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
          * @summary Get a list of changesets
          * @param {number} [page] The page number requested
          * @param {number} [perPage] Number of items per page
@@ -7190,7 +7559,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
          * @summary Get a changeset
          * @param {string} changesetId Changeset ID
          * @param {string} [accept] 
@@ -7204,7 +7573,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
          * @summary Update Changeset
          * @param {string} changesetId Changeset ID
          * @param {string} [accept] 
@@ -7425,22 +7794,23 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * A newly created member\'s names, sign-in, image and device details remain hidden until the member personally accesses the organization in the web app.
          * @summary Create a membership
          * @param {string} [accept] 
          * @param {string} [contentType] 
+         * @param {boolean} [associations] Set to true to include the member\&#39;s layer_ids, project_ids, and form_ids in the response.
          * @param {MembershipCreateRequest} [membershipCreateRequest] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async createMembership(accept?: string, contentType?: string, membershipCreateRequest?: MembershipCreateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.createMembership(accept, contentType, membershipCreateRequest, options);
+        async createMembership(accept?: string, contentType?: string, associations?: boolean, membershipCreateRequest?: MembershipCreateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MembershipResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createMembership(accept, contentType, associations, membershipCreateRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.createMembership']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * The server ignores client-supplied protection fields. Creating a copy of a protected template produces an editable template.
          * @summary Create a report template
          * @param {ReportTemplateRequest} [reportTemplateRequest] 
          * @param {*} [options] Override http request option.
@@ -7496,15 +7866,16 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * Before a member accesses the organization, names, sign-in, image and device details in the response are null.
          * @summary Delete a membership
          * @param {string} membershipId The ID of the member
+         * @param {boolean} [associations] Set to true to include the member\&#39;s layer_ids, project_ids, and form_ids in the response.
          * @param {MembershipDeleteRequest} [membershipDeleteRequest] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async deleteMembership(membershipId: string, membershipDeleteRequest?: MembershipDeleteRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteMembership(membershipId, membershipDeleteRequest, options);
+        async deleteMembership(membershipId: string, associations?: boolean, membershipDeleteRequest?: MembershipDeleteRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MembershipResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteMembership(membershipId, associations, membershipDeleteRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.deleteMembership']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -7534,6 +7905,60 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deleteWorkflow(workflowId, accept, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.deleteWorkflow']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Trigger a data export. The export is processed asynchronously: the response returns immediately, so poll Get an export until `state` is `completed` (or `failed`), then download the file from the `file` URL.
+         * @summary Create an export
+         * @param {ExportRequest} exportRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async exportsCreate(exportRequest: ExportRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ExportResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.exportsCreate(exportRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DefaultApi.exportsCreate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Cancel a running export. The export is marked as `failed` and returned in the response.
+         * @summary Cancel an export
+         * @param {string} exportId The unique identifier of the export.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async exportsDelete(exportId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ExportResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.exportsDelete(exportId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DefaultApi.exportsDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Retrieve an export. When `state` is `completed`, the `file` attribute contains a download URL for the exported file.
+         * @summary Get an export
+         * @param {string} exportId The unique identifier of the export.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async exportsGet(exportId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ExportResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.exportsGet(exportId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DefaultApi.exportsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * List the data exports you have created. Exports expire 7 days after they are created, and expired exports are not returned.
+         * @summary List exports
+         * @param {boolean} [newestFirst] If present, exports are sorted newest first.
+         * @param {number} [page] The page number requested.
+         * @param {number} [perPage] The number of items to return per page (maximum 20).
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async exportsList(newestFirst?: boolean, page?: number, perPage?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ExportListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.exportsList(newestFirst, page, perPage, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DefaultApi.exportsList']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -7591,7 +8016,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async formsGetAll(schema?: boolean, page?: number, perPage?: number, accept?: string, type?: FormsGetAllTypeEnum, status?: FormsGetAllStatusEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+        async formsGetAll(schema?: boolean, page?: number, perPage?: number, accept?: string, type?: FormsGetAllTypeEnum, status?: FormsGetAllStatusEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FormListResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.formsGetAll(schema, page, perPage, accept, type, status, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.formsGetAll']?.[localVarOperationServerIndex]?.url;
@@ -7608,7 +8033,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async formsGetHistory(formId: string, version?: number, page?: number, perPage?: number, accept?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+        async formsGetHistory(formId: string, version?: number, page?: number, perPage?: number, accept?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FormHistoryResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.formsGetHistory(formId, version, page, perPage, accept, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.formsGetHistory']?.[localVarOperationServerIndex]?.url;
@@ -7623,14 +8048,14 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async formsGetSingle(formId: string, accept?: string, schema?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+        async formsGetSingle(formId: string, accept?: string, schema?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FormResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.formsGetSingle(formId, accept, schema, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.formsGetSingle']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * Update an existing form. Fetch the form first, make your changes, and submit the updated `form` object with its name and elements. Include all existing elements you want to keep: elements omitted from the submitted list are removed. The response returns the updated form, or validation errors if the update is invalid.
          * @summary Update Form
          * @param {string} formId Form ID
          * @param {string} [accept] 
@@ -7680,15 +8105,15 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * With associations=true, each group\'s created_by preserves resource_id but returns null first_name, last_name and email for a human member who has not personally accessed this organization.
          * @summary Get a list of groups
          * @param {string} [page] 
          * @param {string} [perPage] 
-         * @param {boolean} [associations] Set to &#x60;true&#x60; in order to see each group\&#39;s assigned &#x60;member_ids&#x60;, &#x60;layer_ids&#x60;, &#x60;project_ids&#x60; and &#x60;form_ids&#x60;
+         * @param {boolean} [associations] Set to &#x60;true&#x60; to include assigned &#x60;member_ids&#x60;, &#x60;layer_ids&#x60;, &#x60;project_ids&#x60;, &#x60;form_ids&#x60; and the privacy-aware &#x60;created_by&#x60; profile.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getAllGroups(page?: string, perPage?: string, associations?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+        async getAllGroups(page?: string, perPage?: string, associations?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetAllGroups200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getAllGroups(page, perPage, associations, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.getAllGroups']?.[localVarOperationServerIndex]?.url;
@@ -7709,6 +8134,20 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getAllMemberships(type, objectId, page, perPage, accept, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.getAllMemberships']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns accessible record series with pagination metadata. Creator and editor objects are independently null for human members who have not personally accessed this organization; visible users keep the existing object representation.
+         * @summary Get a list of record series
+         * @param {number} [page] 
+         * @param {number} [perPage] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAllRecordSeries(page?: number, perPage?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetAllRecordSeries200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAllRecordSeries(page, perPage, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DefaultApi.getAllRecordSeries']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -7742,7 +8181,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * When resource is members, each membership\'s user and avatar are null until that member accesses the organization; email and role_name remain available. Name and device filters do not match unconfirmed members.
          * @summary Get Group Resource
          * @param {string} groupId Group ID
          * @param {string} resource One of &#x60;members&#x60;, &#x60;projects&#x60;, &#x60;layers&#x60; or &#x60;forms&#x60;
@@ -7788,18 +8227,31 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * With associations=true, created_by preserves resource_id but returns null first_name, last_name and email for a human member who has not personally accessed this organization.
          * @summary Get a group
          * @param {string} groupId Group ID
          * @param {string} [accept] 
-         * @param {boolean} [associations] Set to &#x60;true&#x60; in order to see each group\&#39;s assigned &#x60;member_ids&#x60;, &#x60;layer_ids&#x60;, &#x60;project_ids&#x60; and &#x60;form_ids&#x60;
+         * @param {boolean} [associations] Set to &#x60;true&#x60; to include assigned &#x60;member_ids&#x60;, &#x60;layer_ids&#x60;, &#x60;project_ids&#x60;, &#x60;form_ids&#x60; and the privacy-aware &#x60;created_by&#x60; profile.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getSingleGroup(groupId: string, accept?: string, associations?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+        async getSingleGroup(groupId: string, accept?: string, associations?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetSingleGroup200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getSingleGroup(groupId, accept, associations, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.getSingleGroup']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Creator and editor objects are independently null for human members who have not personally accessed this organization; visible users keep the existing object representation.
+         * @summary Get a record series
+         * @param {string} recordSeriesId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getSingleRecordSeries(recordSeriesId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetSingleRecordSeries200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSingleRecordSeries(recordSeriesId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DefaultApi.getSingleRecordSeries']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -7919,33 +8371,41 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * Before a new member personally accesses the organization in the web app, names, sign-in, image and device details are null. API or mobile access alone does not confirm the membership. Searches by name or managed user name and device filters do not match unconfirmed members; email and role searches remain available.
          * @summary Get a list of memberships
          * @param {string} [formId] Limit members to a specific Form
          * @param {string} [projectId] Limit members to a specific Project
          * @param {string} [layerId] Limit members to a specific Layer
+         * @param {string} [deviceInfo] Provide any non-empty value to include recent device information. The value is null for an unconfirmed member.
+         * @param {string} [editingInfo] Include editing information. is_editable is false for an unconfirmed member.
+         * @param {string} [managedInfo] Provide any non-empty value to include is_managed.
          * @param {number} [page] The page number requested
          * @param {number} [perPage] Number of items per page
          * @param {string} [accept] 
+         * @param {boolean} [associations] Set to true to include the member\&#39;s layer_ids, project_ids, and form_ids in the response.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async membershipsGetAll(formId?: string, projectId?: string, layerId?: string, page?: number, perPage?: number, accept?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.membershipsGetAll(formId, projectId, layerId, page, perPage, accept, options);
+        async membershipsGetAll(formId?: string, projectId?: string, layerId?: string, deviceInfo?: string, editingInfo?: string, managedInfo?: string, page?: number, perPage?: number, accept?: string, associations?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MembershipListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.membershipsGetAll(formId, projectId, layerId, deviceInfo, editingInfo, managedInfo, page, perPage, accept, associations, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.membershipsGetAll']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * Before a member accesses the organization, names, sign-in, image and device details are null.
          * @summary Get a membership
          * @param {string} membershipId Membership ID
          * @param {string} [accept] 
+         * @param {string} [deviceInfo] Provide any non-empty value to include recent device information. The value is null for an unconfirmed member.
+         * @param {string} [editingInfo] Include editing information. is_editable is false for an unconfirmed member.
+         * @param {string} [managedInfo] Provide any non-empty value to include is_managed.
+         * @param {boolean} [associations] Set to true to include the member\&#39;s layer_ids, project_ids, and form_ids in the response.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async membershipsGetSingle(membershipId: string, accept?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.membershipsGetSingle(membershipId, accept, options);
+        async membershipsGetSingle(membershipId: string, accept?: string, deviceInfo?: string, editingInfo?: string, managedInfo?: string, associations?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MembershipResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.membershipsGetSingle(membershipId, accept, deviceInfo, editingInfo, managedInfo, associations, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.membershipsGetSingle']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -8053,15 +8513,16 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Upload a photo file to associate with a record.
+         * Upload a photo file to associate with a record using multipart/form-data with photo[access_key] and photo[file]. Let your HTTP client set the multipart Content-Type header and boundary. Supported formats are JPEG, PNG, GIF, TIFF, WebP, HEIC, and HEIF. The server detects the type from the actual file bytes rather than the filename, extension, or declared MIME type, and stores the detected content type. Unsupported content is rejected with a file validation error. A verified image with a valid new access key can create a photo. Uploading to an existing photo\'s access key requires update permission for that photo; an access key alone is not authorization. Both successful creation and authorized updates return 201 with photo metadata. Image processing occurs asynchronously.
          * @summary Upload a photo
+         * @param {string} photoAccessKey A client-generated UUID identifying the photo. A valid new access key creates a photo. Reusing an existing photo\\\&#39;s access key requires update permission for that photo; knowing its access key alone does not grant permission.
          * @param {string} [accept] 
-         * @param {string} [contentType] 
+         * @param {File} [photoFile] The image file bytes. Required when creating a new photo; an existing photo can retain its current file if this field is omitted. Supported formats are JPEG, PNG, GIF, TIFF, WebP, HEIC, and HEIF. The server detects the image type from the actual bytes, not the filename, extension, or declared multipart MIME type, and stores the detected content type. Non-image or unsupported content is rejected even if declared as an image.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async photosUpload(accept?: string, contentType?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.photosUpload(accept, contentType, options);
+        async photosUpload(photoAccessKey: string, accept?: string, photoFile?: File, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SinglePhotoResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.photosUpload(photoAccessKey, accept, photoFile, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.photosUpload']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -8071,12 +8532,13 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @summary Create a project
          * @param {string} [accept] 
          * @param {string} [contentType] 
+         * @param {boolean} [associations] Set to true to include project_manager_id, group_ids, and member_ids in project responses.
          * @param {ProjectRequest} [projectRequest] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async projectsCreate(accept?: string, contentType?: string, projectRequest?: ProjectRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.projectsCreate(accept, contentType, projectRequest, options);
+        async projectsCreate(accept?: string, contentType?: string, associations?: boolean, projectRequest?: ProjectRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.projectsCreate(accept, contentType, associations, projectRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.projectsCreate']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -8086,40 +8548,43 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @summary Delete a project
          * @param {string} projectId Project ID
          * @param {string} [accept] 
+         * @param {boolean} [associations] Set to true to include project_manager_id, group_ids, and member_ids in project responses.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async projectsDelete(projectId: string, accept?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.projectsDelete(projectId, accept, options);
+        async projectsDelete(projectId: string, accept?: string, associations?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.projectsDelete(projectId, accept, associations, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.projectsDelete']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * When project manager names are enabled, a pending manager is shown as \'Awaiting user\'.
          * @summary Get a list of projects
          * @param {number} [page] The page number requested
          * @param {number} [perPage] Number of items per page
          * @param {string} [accept] 
+         * @param {boolean} [associations] Set to true to include project_manager_id, group_ids, and member_ids in project responses.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async projectsGetAll(page?: number, perPage?: number, accept?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.projectsGetAll(page, perPage, accept, options);
+        async projectsGetAll(page?: number, perPage?: number, accept?: string, associations?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.projectsGetAll(page, perPage, accept, associations, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.projectsGetAll']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * When project manager names are enabled, a pending manager is shown as \'Awaiting user\'.
          * @summary Get a project
          * @param {string} projectId Project ID
          * @param {string} [accept] 
+         * @param {boolean} [associations] Set to true to include project_manager_id, group_ids, and member_ids in project responses.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async projectsGetSingle(projectId: string, accept?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.projectsGetSingle(projectId, accept, options);
+        async projectsGetSingle(projectId: string, accept?: string, associations?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.projectsGetSingle(projectId, accept, associations, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.projectsGetSingle']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -8130,12 +8595,13 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {string} projectId Project ID
          * @param {string} [accept] 
          * @param {string} [contentType] 
+         * @param {boolean} [associations] Set to true to include project_manager_id, group_ids, and member_ids in project responses.
          * @param {ProjectRequest} [projectRequest] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async projectsUpdate(projectId: string, accept?: string, contentType?: string, projectRequest?: ProjectRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.projectsUpdate(projectId, accept, contentType, projectRequest, options);
+        async projectsUpdate(projectId: string, accept?: string, contentType?: string, associations?: boolean, projectRequest?: ProjectRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.projectsUpdate(projectId, accept, contentType, associations, projectRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.projectsUpdate']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -8614,29 +9080,30 @@ export const DefaultApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * You can use this to update parameters of a member, but this will not work if the member is apart of multiple organizations.
+         * You can use this to update parameters of a member, but this will not work if the member is a part of multiple organizations. Before a member accesses the organization, names, sign-in, image and device details in the response are null.
          * @summary Update a membership
          * @param {string} membershipId The ID of the member
+         * @param {boolean} [associations] Set to true to include the member\&#39;s layer_ids, project_ids, and form_ids in the response.
          * @param {MembershipUpdateRequest} [membershipUpdateRequest] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateMembership(membershipId: string, membershipUpdateRequest?: MembershipUpdateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateMembership(membershipId, membershipUpdateRequest, options);
+        async updateMembership(membershipId: string, associations?: boolean, membershipUpdateRequest?: MembershipUpdateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MembershipResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateMembership(membershipId, associations, membershipUpdateRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.updateMembership']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * 
+         * A protected report template permits a status-only update or a full update that leaves protected content unchanged. Attempts to change protected content are rejected with HTTP 403, including any status change in the same request. Client-supplied protection fields are ignored.
          * @summary Update Report Template
          * @param {string} id The id of the report
-         * @param {ReportTemplateRequest} [reportTemplateRequest] 
+         * @param {UpdateReportTemplateRequest} [updateReportTemplateRequest] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateReportTemplate(id: string, reportTemplateRequest?: ReportTemplateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ReportTemplateResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateReportTemplate(id, reportTemplateRequest, options);
+        async updateReportTemplate(id: string, updateReportTemplateRequest?: UpdateReportTemplateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ReportTemplateResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateReportTemplate(id, updateReportTemplateRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.updateReportTemplate']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -8666,7 +9133,7 @@ export const DefaultApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async usersGetUser(page?: number, perPage?: number, accept?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+        async usersGetUser(page?: number, perPage?: number, accept?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UserResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.usersGetUser(page, perPage, accept, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DefaultApi.usersGetUser']?.[localVarOperationServerIndex]?.url;
@@ -9175,7 +9642,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.audioUpload(requestParameters.accept, requestParameters.contentType, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * Activity by a login-enabled member who has not yet accessed the organization is excluded. Activity recorded before access remains hidden if that membership is removed before the member accesses the organization.
          * @summary Get a list of audit logs
          * @param {DefaultApiAuditLogsGetAllRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -9185,7 +9652,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.auditLogsGetAll(requestParameters.source, requestParameters.activity, requestParameters.ip, requestParameters.user, requestParameters.updatedSince, requestParameters.updatedBefore, requestParameters.page, requestParameters.perPage, requestParameters.accept, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * Activity by a login-enabled member who has not yet accessed the organization is hidden and returns 404. Activity recorded before access remains hidden if that membership is removed before the member accesses the organization.
          * @summary Get an audit log
          * @param {DefaultApiAuditLogsGetSingleRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -9195,57 +9662,57 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.auditLogsGetSingle(requestParameters.auditLogId, requestParameters.accept, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * A login-enabled member must access the organization before another user can create an authorization for them. This restriction does not apply to non-login system users.
          * @summary Create an authorization
          * @param {DefaultApiAuthorizationsCreateRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        authorizationsCreate(requestParameters: DefaultApiAuthorizationsCreateRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<object> {
+        authorizationsCreate(requestParameters: DefaultApiAuthorizationsCreateRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<AuthorizationResponse> {
             return localVarFp.authorizationsCreate(requestParameters.accept, requestParameters.contentType, requestParameters.authorizationRequest, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * For a member who has not yet accessed the organization, user_name and usage details in the response are null.
          * @summary Delete an authorization
          * @param {DefaultApiAuthorizationsDeleteRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        authorizationsDelete(requestParameters: DefaultApiAuthorizationsDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<object> {
+        authorizationsDelete(requestParameters: DefaultApiAuthorizationsDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthorizationResponse> {
             return localVarFp.authorizationsDelete(requestParameters.authorizationId, requestParameters.accept, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * For members who have not yet accessed the organization, user_name and usage details are null. Sorting by last_used_at places hidden and null activity after visible activity in both directions.
          * @summary Get a list of authorizations
          * @param {DefaultApiAuthorizationsGetAllRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        authorizationsGetAll(requestParameters: DefaultApiAuthorizationsGetAllRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<object> {
+        authorizationsGetAll(requestParameters: DefaultApiAuthorizationsGetAllRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<AuthorizationListResponse> {
             return localVarFp.authorizationsGetAll(requestParameters.page, requestParameters.perPage, requestParameters.accept, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * For a member who has not yet accessed the organization, user_name and usage details are null.
          * @summary Get an authorization
          * @param {DefaultApiAuthorizationsGetSingleRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        authorizationsGetSingle(requestParameters: DefaultApiAuthorizationsGetSingleRequest, options?: RawAxiosRequestConfig): AxiosPromise<object> {
+        authorizationsGetSingle(requestParameters: DefaultApiAuthorizationsGetSingleRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthorizationResponse> {
             return localVarFp.authorizationsGetSingle(requestParameters.authorizationId, requestParameters.accept, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * For a member who has not yet accessed the organization, user_name and usage details in the response are null.
          * @summary Update Authorization
          * @param {DefaultApiAuthorizationsUpdateRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        authorizationsUpdate(requestParameters: DefaultApiAuthorizationsUpdateRequest, options?: RawAxiosRequestConfig): AxiosPromise<object> {
+        authorizationsUpdate(requestParameters: DefaultApiAuthorizationsUpdateRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthorizationResponse> {
             return localVarFp.authorizationsUpdate(requestParameters.authorizationId, requestParameters.accept, requestParameters.contentType, requestParameters.authorizationRequest, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
          * @summary Close Changeset
          * @param {DefaultApiChangesetsCloseRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -9255,7 +9722,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.changesetsClose(requestParameters.changesetId, requestParameters.accept, requestParameters.contentType, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
          * @summary Create a changeset
          * @param {DefaultApiChangesetsCreateRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -9265,7 +9732,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.changesetsCreate(requestParameters.accept, requestParameters.contentType, requestParameters.changesetCreateRequest, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
          * @summary Get a list of changesets
          * @param {DefaultApiChangesetsGetAllRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -9275,7 +9742,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.changesetsGetAll(requestParameters.page, requestParameters.perPage, requestParameters.accept, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
          * @summary Get a changeset
          * @param {DefaultApiChangesetsGetSingleRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -9285,7 +9752,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.changesetsGetSingle(requestParameters.changesetId, requestParameters.accept, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
          * @summary Update Changeset
          * @param {DefaultApiChangesetsUpdateRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -9435,17 +9902,17 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.createGroup(requestParameters.accept, requestParameters.contentType, requestParameters.groupCreateRequest, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * A newly created member\'s names, sign-in, image and device details remain hidden until the member personally accesses the organization in the web app.
          * @summary Create a membership
          * @param {DefaultApiCreateMembershipRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        createMembership(requestParameters: DefaultApiCreateMembershipRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<object> {
-            return localVarFp.createMembership(requestParameters.accept, requestParameters.contentType, requestParameters.membershipCreateRequest, options).then((request) => request(axios, basePath));
+        createMembership(requestParameters: DefaultApiCreateMembershipRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<MembershipResponse> {
+            return localVarFp.createMembership(requestParameters.accept, requestParameters.contentType, requestParameters.associations, requestParameters.membershipCreateRequest, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * The server ignores client-supplied protection fields. Creating a copy of a protected template produces an editable template.
          * @summary Create a report template
          * @param {DefaultApiCreateReportTemplateRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -9485,14 +9952,14 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.deleteGroup(requestParameters.groupId, requestParameters.accept, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * Before a member accesses the organization, names, sign-in, image and device details in the response are null.
          * @summary Delete a membership
          * @param {DefaultApiDeleteMembershipRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deleteMembership(requestParameters: DefaultApiDeleteMembershipRequest, options?: RawAxiosRequestConfig): AxiosPromise<object> {
-            return localVarFp.deleteMembership(requestParameters.membershipId, requestParameters.membershipDeleteRequest, options).then((request) => request(axios, basePath));
+        deleteMembership(requestParameters: DefaultApiDeleteMembershipRequest, options?: RawAxiosRequestConfig): AxiosPromise<MembershipResponse> {
+            return localVarFp.deleteMembership(requestParameters.membershipId, requestParameters.associations, requestParameters.membershipDeleteRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -9513,6 +9980,46 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          */
         deleteWorkflow(requestParameters: DefaultApiDeleteWorkflowRequest, options?: RawAxiosRequestConfig): AxiosPromise<object> {
             return localVarFp.deleteWorkflow(requestParameters.workflowId, requestParameters.accept, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Trigger a data export. The export is processed asynchronously: the response returns immediately, so poll Get an export until `state` is `completed` (or `failed`), then download the file from the `file` URL.
+         * @summary Create an export
+         * @param {DefaultApiExportsCreateRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        exportsCreate(requestParameters: DefaultApiExportsCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<ExportResponse> {
+            return localVarFp.exportsCreate(requestParameters.exportRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Cancel a running export. The export is marked as `failed` and returned in the response.
+         * @summary Cancel an export
+         * @param {DefaultApiExportsDeleteRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        exportsDelete(requestParameters: DefaultApiExportsDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<ExportResponse> {
+            return localVarFp.exportsDelete(requestParameters.exportId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Retrieve an export. When `state` is `completed`, the `file` attribute contains a download URL for the exported file.
+         * @summary Get an export
+         * @param {DefaultApiExportsGetRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        exportsGet(requestParameters: DefaultApiExportsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<ExportResponse> {
+            return localVarFp.exportsGet(requestParameters.exportId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * List the data exports you have created. Exports expire 7 days after they are created, and expired exports are not returned.
+         * @summary List exports
+         * @param {DefaultApiExportsListRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        exportsList(requestParameters: DefaultApiExportsListRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ExportListResponse> {
+            return localVarFp.exportsList(requestParameters.newestFirst, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
         },
         /**
          * The finalize endpoint is a required step for Form attachments. Use this endpoint to tell Fulcrum that your attachment has been uploaded.
@@ -9551,7 +10058,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        formsGetAll(requestParameters: DefaultApiFormsGetAllRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<object> {
+        formsGetAll(requestParameters: DefaultApiFormsGetAllRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<FormListResponse> {
             return localVarFp.formsGetAll(requestParameters.schema, requestParameters.page, requestParameters.perPage, requestParameters.accept, requestParameters.type, requestParameters.status, options).then((request) => request(axios, basePath));
         },
         /**
@@ -9561,7 +10068,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        formsGetHistory(requestParameters: DefaultApiFormsGetHistoryRequest, options?: RawAxiosRequestConfig): AxiosPromise<object> {
+        formsGetHistory(requestParameters: DefaultApiFormsGetHistoryRequest, options?: RawAxiosRequestConfig): AxiosPromise<FormHistoryResponse> {
             return localVarFp.formsGetHistory(requestParameters.formId, requestParameters.version, requestParameters.page, requestParameters.perPage, requestParameters.accept, options).then((request) => request(axios, basePath));
         },
         /**
@@ -9571,11 +10078,11 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        formsGetSingle(requestParameters: DefaultApiFormsGetSingleRequest, options?: RawAxiosRequestConfig): AxiosPromise<object> {
+        formsGetSingle(requestParameters: DefaultApiFormsGetSingleRequest, options?: RawAxiosRequestConfig): AxiosPromise<FormResponse> {
             return localVarFp.formsGetSingle(requestParameters.formId, requestParameters.accept, requestParameters.schema, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * Update an existing form. Fetch the form first, make your changes, and submit the updated `form` object with its name and elements. Include all existing elements you want to keep: elements omitted from the submitted list are removed. The response returns the updated form, or validation errors if the update is invalid.
          * @summary Update Form
          * @param {DefaultApiFormsUpdateRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -9605,13 +10112,13 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getAllBatches(requestParameters.page, requestParameters.perPage, requestParameters.sort, requestParameters.sortDirection, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * With associations=true, each group\'s created_by preserves resource_id but returns null first_name, last_name and email for a human member who has not personally accessed this organization.
          * @summary Get a list of groups
          * @param {DefaultApiGetAllGroupsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getAllGroups(requestParameters: DefaultApiGetAllGroupsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<object> {
+        getAllGroups(requestParameters: DefaultApiGetAllGroupsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<GetAllGroups200Response> {
             return localVarFp.getAllGroups(requestParameters.page, requestParameters.perPage, requestParameters.associations, options).then((request) => request(axios, basePath));
         },
         /**
@@ -9623,6 +10130,16 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          */
         getAllMemberships(requestParameters: DefaultApiGetAllMembershipsRequest, options?: RawAxiosRequestConfig): AxiosPromise<object> {
             return localVarFp.getAllMemberships(requestParameters.type, requestParameters.objectId, requestParameters.page, requestParameters.perPage, requestParameters.accept, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns accessible record series with pagination metadata. Creator and editor objects are independently null for human members who have not personally accessed this organization; visible users keep the existing object representation.
+         * @summary Get a list of record series
+         * @param {DefaultApiGetAllRecordSeriesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAllRecordSeries(requestParameters: DefaultApiGetAllRecordSeriesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<GetAllRecordSeries200Response> {
+            return localVarFp.getAllRecordSeries(requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -9645,7 +10162,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getAllWorkflows(requestParameters.page, requestParameters.perPage, requestParameters.accept, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * When resource is members, each membership\'s user and avatar are null until that member accesses the organization; email and role_name remain available. Name and device filters do not match unconfirmed members.
          * @summary Get Group Resource
          * @param {DefaultApiGetGroupResourceRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -9675,14 +10192,24 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.getSingleBatch(requestParameters.batchId, requestParameters.page, requestParameters.perPage, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * With associations=true, created_by preserves resource_id but returns null first_name, last_name and email for a human member who has not personally accessed this organization.
          * @summary Get a group
          * @param {DefaultApiGetSingleGroupRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSingleGroup(requestParameters: DefaultApiGetSingleGroupRequest, options?: RawAxiosRequestConfig): AxiosPromise<object> {
+        getSingleGroup(requestParameters: DefaultApiGetSingleGroupRequest, options?: RawAxiosRequestConfig): AxiosPromise<GetSingleGroup200Response> {
             return localVarFp.getSingleGroup(requestParameters.groupId, requestParameters.accept, requestParameters.associations, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Creator and editor objects are independently null for human members who have not personally accessed this organization; visible users keep the existing object representation.
+         * @summary Get a record series
+         * @param {DefaultApiGetSingleRecordSeriesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSingleRecordSeries(requestParameters: DefaultApiGetSingleRecordSeriesRequest, options?: RawAxiosRequestConfig): AxiosPromise<GetSingleRecordSeries200Response> {
+            return localVarFp.getSingleRecordSeries(requestParameters.recordSeriesId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -9765,24 +10292,24 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.membershipsChangePermissions(requestParameters.accept, requestParameters.contentType, requestParameters.permissionChangeRequest, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * Before a new member personally accesses the organization in the web app, names, sign-in, image and device details are null. API or mobile access alone does not confirm the membership. Searches by name or managed user name and device filters do not match unconfirmed members; email and role searches remain available.
          * @summary Get a list of memberships
          * @param {DefaultApiMembershipsGetAllRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        membershipsGetAll(requestParameters: DefaultApiMembershipsGetAllRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<object> {
-            return localVarFp.membershipsGetAll(requestParameters.formId, requestParameters.projectId, requestParameters.layerId, requestParameters.page, requestParameters.perPage, requestParameters.accept, options).then((request) => request(axios, basePath));
+        membershipsGetAll(requestParameters: DefaultApiMembershipsGetAllRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<MembershipListResponse> {
+            return localVarFp.membershipsGetAll(requestParameters.formId, requestParameters.projectId, requestParameters.layerId, requestParameters.deviceInfo, requestParameters.editingInfo, requestParameters.managedInfo, requestParameters.page, requestParameters.perPage, requestParameters.accept, requestParameters.associations, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * Before a member accesses the organization, names, sign-in, image and device details are null.
          * @summary Get a membership
          * @param {DefaultApiMembershipsGetSingleRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        membershipsGetSingle(requestParameters: DefaultApiMembershipsGetSingleRequest, options?: RawAxiosRequestConfig): AxiosPromise<object> {
-            return localVarFp.membershipsGetSingle(requestParameters.membershipId, requestParameters.accept, options).then((request) => request(axios, basePath));
+        membershipsGetSingle(requestParameters: DefaultApiMembershipsGetSingleRequest, options?: RawAxiosRequestConfig): AxiosPromise<MembershipResponse> {
+            return localVarFp.membershipsGetSingle(requestParameters.membershipId, requestParameters.accept, requestParameters.deviceInfo, requestParameters.editingInfo, requestParameters.managedInfo, requestParameters.associations, options).then((request) => request(axios, basePath));
         },
         /**
          * Retrieve metadata for a list of photos.
@@ -9855,14 +10382,14 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.photosThumbnailMetadata(requestParameters.photoId, requestParameters.accept, options).then((request) => request(axios, basePath));
         },
         /**
-         * Upload a photo file to associate with a record.
+         * Upload a photo file to associate with a record using multipart/form-data with photo[access_key] and photo[file]. Let your HTTP client set the multipart Content-Type header and boundary. Supported formats are JPEG, PNG, GIF, TIFF, WebP, HEIC, and HEIF. The server detects the type from the actual file bytes rather than the filename, extension, or declared MIME type, and stores the detected content type. Unsupported content is rejected with a file validation error. A verified image with a valid new access key can create a photo. Uploading to an existing photo\'s access key requires update permission for that photo; an access key alone is not authorization. Both successful creation and authorized updates return 201 with photo metadata. Image processing occurs asynchronously.
          * @summary Upload a photo
          * @param {DefaultApiPhotosUploadRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        photosUpload(requestParameters: DefaultApiPhotosUploadRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<object> {
-            return localVarFp.photosUpload(requestParameters.accept, requestParameters.contentType, options).then((request) => request(axios, basePath));
+        photosUpload(requestParameters: DefaultApiPhotosUploadRequest, options?: RawAxiosRequestConfig): AxiosPromise<SinglePhotoResponse> {
+            return localVarFp.photosUpload(requestParameters.photoAccessKey, requestParameters.accept, requestParameters.photoFile, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -9872,7 +10399,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @throws {RequiredError}
          */
         projectsCreate(requestParameters: DefaultApiProjectsCreateRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<object> {
-            return localVarFp.projectsCreate(requestParameters.accept, requestParameters.contentType, requestParameters.projectRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.projectsCreate(requestParameters.accept, requestParameters.contentType, requestParameters.associations, requestParameters.projectRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -9882,27 +10409,27 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @throws {RequiredError}
          */
         projectsDelete(requestParameters: DefaultApiProjectsDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<object> {
-            return localVarFp.projectsDelete(requestParameters.projectId, requestParameters.accept, options).then((request) => request(axios, basePath));
+            return localVarFp.projectsDelete(requestParameters.projectId, requestParameters.accept, requestParameters.associations, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * When project manager names are enabled, a pending manager is shown as \'Awaiting user\'.
          * @summary Get a list of projects
          * @param {DefaultApiProjectsGetAllRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectsGetAll(requestParameters: DefaultApiProjectsGetAllRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<object> {
-            return localVarFp.projectsGetAll(requestParameters.page, requestParameters.perPage, requestParameters.accept, options).then((request) => request(axios, basePath));
+        projectsGetAll(requestParameters: DefaultApiProjectsGetAllRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<ProjectListResponse> {
+            return localVarFp.projectsGetAll(requestParameters.page, requestParameters.perPage, requestParameters.accept, requestParameters.associations, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * When project manager names are enabled, a pending manager is shown as \'Awaiting user\'.
          * @summary Get a project
          * @param {DefaultApiProjectsGetSingleRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectsGetSingle(requestParameters: DefaultApiProjectsGetSingleRequest, options?: RawAxiosRequestConfig): AxiosPromise<object> {
-            return localVarFp.projectsGetSingle(requestParameters.projectId, requestParameters.accept, options).then((request) => request(axios, basePath));
+        projectsGetSingle(requestParameters: DefaultApiProjectsGetSingleRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectResponse> {
+            return localVarFp.projectsGetSingle(requestParameters.projectId, requestParameters.accept, requestParameters.associations, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -9911,8 +10438,8 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectsUpdate(requestParameters: DefaultApiProjectsUpdateRequest, options?: RawAxiosRequestConfig): AxiosPromise<object> {
-            return localVarFp.projectsUpdate(requestParameters.projectId, requestParameters.accept, requestParameters.contentType, requestParameters.projectRequest, options).then((request) => request(axios, basePath));
+        projectsUpdate(requestParameters: DefaultApiProjectsUpdateRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectResponse> {
+            return localVarFp.projectsUpdate(requestParameters.projectId, requestParameters.accept, requestParameters.contentType, requestParameters.associations, requestParameters.projectRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * Execute a Query API request using HTTP GET. Provide a SQL like query to query against your organization\'s data.
@@ -10215,24 +10742,24 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
             return localVarFp.updateGroupPermissions(requestParameters.accept, requestParameters.contentType, requestParameters.groupPermissionChangeRequest, options).then((request) => request(axios, basePath));
         },
         /**
-         * You can use this to update parameters of a member, but this will not work if the member is apart of multiple organizations.
+         * You can use this to update parameters of a member, but this will not work if the member is a part of multiple organizations. Before a member accesses the organization, names, sign-in, image and device details in the response are null.
          * @summary Update a membership
          * @param {DefaultApiUpdateMembershipRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateMembership(requestParameters: DefaultApiUpdateMembershipRequest, options?: RawAxiosRequestConfig): AxiosPromise<object> {
-            return localVarFp.updateMembership(requestParameters.membershipId, requestParameters.membershipUpdateRequest, options).then((request) => request(axios, basePath));
+        updateMembership(requestParameters: DefaultApiUpdateMembershipRequest, options?: RawAxiosRequestConfig): AxiosPromise<MembershipResponse> {
+            return localVarFp.updateMembership(requestParameters.membershipId, requestParameters.associations, requestParameters.membershipUpdateRequest, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * A protected report template permits a status-only update or a full update that leaves protected content unchanged. Attempts to change protected content are rejected with HTTP 403, including any status change in the same request. Client-supplied protection fields are ignored.
          * @summary Update Report Template
          * @param {DefaultApiUpdateReportTemplateRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         updateReportTemplate(requestParameters: DefaultApiUpdateReportTemplateRequest, options?: RawAxiosRequestConfig): AxiosPromise<ReportTemplateResponse> {
-            return localVarFp.updateReportTemplate(requestParameters.id, requestParameters.reportTemplateRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.updateReportTemplate(requestParameters.id, requestParameters.updateReportTemplateRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -10251,7 +10778,7 @@ export const DefaultApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        usersGetUser(requestParameters: DefaultApiUsersGetUserRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<object> {
+        usersGetUser(requestParameters: DefaultApiUsersGetUserRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<UserResponse> {
             return localVarFp.usersGetUser(requestParameters.page, requestParameters.perPage, requestParameters.accept, options).then((request) => request(axios, basePath));
         },
         /**
@@ -10639,7 +11166,7 @@ export interface DefaultApiInterface {
     audioUpload(requestParameters?: DefaultApiAudioUploadRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
 
     /**
-     * 
+     * Activity by a login-enabled member who has not yet accessed the organization is excluded. Activity recorded before access remains hidden if that membership is removed before the member accesses the organization.
      * @summary Get a list of audit logs
      * @param {DefaultApiAuditLogsGetAllRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -10648,7 +11175,7 @@ export interface DefaultApiInterface {
     auditLogsGetAll(requestParameters?: DefaultApiAuditLogsGetAllRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
 
     /**
-     * 
+     * Activity by a login-enabled member who has not yet accessed the organization is hidden and returns 404. Activity recorded before access remains hidden if that membership is removed before the member accesses the organization.
      * @summary Get an audit log
      * @param {DefaultApiAuditLogsGetSingleRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -10657,52 +11184,52 @@ export interface DefaultApiInterface {
     auditLogsGetSingle(requestParameters: DefaultApiAuditLogsGetSingleRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
 
     /**
-     * 
+     * A login-enabled member must access the organization before another user can create an authorization for them. This restriction does not apply to non-login system users.
      * @summary Create an authorization
      * @param {DefaultApiAuthorizationsCreateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    authorizationsCreate(requestParameters?: DefaultApiAuthorizationsCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+    authorizationsCreate(requestParameters?: DefaultApiAuthorizationsCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthorizationResponse>;
 
     /**
-     * 
+     * For a member who has not yet accessed the organization, user_name and usage details in the response are null.
      * @summary Delete an authorization
      * @param {DefaultApiAuthorizationsDeleteRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    authorizationsDelete(requestParameters: DefaultApiAuthorizationsDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+    authorizationsDelete(requestParameters: DefaultApiAuthorizationsDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthorizationResponse>;
 
     /**
-     * 
+     * For members who have not yet accessed the organization, user_name and usage details are null. Sorting by last_used_at places hidden and null activity after visible activity in both directions.
      * @summary Get a list of authorizations
      * @param {DefaultApiAuthorizationsGetAllRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    authorizationsGetAll(requestParameters?: DefaultApiAuthorizationsGetAllRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+    authorizationsGetAll(requestParameters?: DefaultApiAuthorizationsGetAllRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthorizationListResponse>;
 
     /**
-     * 
+     * For a member who has not yet accessed the organization, user_name and usage details are null.
      * @summary Get an authorization
      * @param {DefaultApiAuthorizationsGetSingleRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    authorizationsGetSingle(requestParameters: DefaultApiAuthorizationsGetSingleRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+    authorizationsGetSingle(requestParameters: DefaultApiAuthorizationsGetSingleRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthorizationResponse>;
 
     /**
-     * 
+     * For a member who has not yet accessed the organization, user_name and usage details in the response are null.
      * @summary Update Authorization
      * @param {DefaultApiAuthorizationsUpdateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    authorizationsUpdate(requestParameters: DefaultApiAuthorizationsUpdateRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+    authorizationsUpdate(requestParameters: DefaultApiAuthorizationsUpdateRequest, options?: RawAxiosRequestConfig): AxiosPromise<AuthorizationResponse>;
 
     /**
-     * 
+     * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
      * @summary Close Changeset
      * @param {DefaultApiChangesetsCloseRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -10711,7 +11238,7 @@ export interface DefaultApiInterface {
     changesetsClose(requestParameters: DefaultApiChangesetsCloseRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
 
     /**
-     * 
+     * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
      * @summary Create a changeset
      * @param {DefaultApiChangesetsCreateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -10720,7 +11247,7 @@ export interface DefaultApiInterface {
     changesetsCreate(requestParameters?: DefaultApiChangesetsCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
 
     /**
-     * 
+     * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
      * @summary Get a list of changesets
      * @param {DefaultApiChangesetsGetAllRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -10729,7 +11256,7 @@ export interface DefaultApiInterface {
     changesetsGetAll(requestParameters?: DefaultApiChangesetsGetAllRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
 
     /**
-     * 
+     * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
      * @summary Get a changeset
      * @param {DefaultApiChangesetsGetSingleRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -10738,7 +11265,7 @@ export interface DefaultApiInterface {
     changesetsGetSingle(requestParameters: DefaultApiChangesetsGetSingleRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
 
     /**
-     * 
+     * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
      * @summary Update Changeset
      * @param {DefaultApiChangesetsUpdateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -10873,16 +11400,16 @@ export interface DefaultApiInterface {
     createGroup(requestParameters?: DefaultApiCreateGroupRequest, options?: RawAxiosRequestConfig): AxiosPromise<CreateGroup201Response>;
 
     /**
-     * 
+     * A newly created member\'s names, sign-in, image and device details remain hidden until the member personally accesses the organization in the web app.
      * @summary Create a membership
      * @param {DefaultApiCreateMembershipRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    createMembership(requestParameters?: DefaultApiCreateMembershipRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+    createMembership(requestParameters?: DefaultApiCreateMembershipRequest, options?: RawAxiosRequestConfig): AxiosPromise<MembershipResponse>;
 
     /**
-     * 
+     * The server ignores client-supplied protection fields. Creating a copy of a protected template produces an editable template.
      * @summary Create a report template
      * @param {DefaultApiCreateReportTemplateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -10918,13 +11445,13 @@ export interface DefaultApiInterface {
     deleteGroup(requestParameters: DefaultApiDeleteGroupRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
 
     /**
-     * 
+     * Before a member accesses the organization, names, sign-in, image and device details in the response are null.
      * @summary Delete a membership
      * @param {DefaultApiDeleteMembershipRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    deleteMembership(requestParameters: DefaultApiDeleteMembershipRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+    deleteMembership(requestParameters: DefaultApiDeleteMembershipRequest, options?: RawAxiosRequestConfig): AxiosPromise<MembershipResponse>;
 
     /**
      * 
@@ -10943,6 +11470,42 @@ export interface DefaultApiInterface {
      * @throws {RequiredError}
      */
     deleteWorkflow(requestParameters: DefaultApiDeleteWorkflowRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+
+    /**
+     * Trigger a data export. The export is processed asynchronously: the response returns immediately, so poll Get an export until `state` is `completed` (or `failed`), then download the file from the `file` URL.
+     * @summary Create an export
+     * @param {DefaultApiExportsCreateRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    exportsCreate(requestParameters: DefaultApiExportsCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<ExportResponse>;
+
+    /**
+     * Cancel a running export. The export is marked as `failed` and returned in the response.
+     * @summary Cancel an export
+     * @param {DefaultApiExportsDeleteRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    exportsDelete(requestParameters: DefaultApiExportsDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<ExportResponse>;
+
+    /**
+     * Retrieve an export. When `state` is `completed`, the `file` attribute contains a download URL for the exported file.
+     * @summary Get an export
+     * @param {DefaultApiExportsGetRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    exportsGet(requestParameters: DefaultApiExportsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<ExportResponse>;
+
+    /**
+     * List the data exports you have created. Exports expire 7 days after they are created, and expired exports are not returned.
+     * @summary List exports
+     * @param {DefaultApiExportsListRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    exportsList(requestParameters?: DefaultApiExportsListRequest, options?: RawAxiosRequestConfig): AxiosPromise<ExportListResponse>;
 
     /**
      * The finalize endpoint is a required step for Form attachments. Use this endpoint to tell Fulcrum that your attachment has been uploaded.
@@ -10978,7 +11541,7 @@ export interface DefaultApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    formsGetAll(requestParameters?: DefaultApiFormsGetAllRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+    formsGetAll(requestParameters?: DefaultApiFormsGetAllRequest, options?: RawAxiosRequestConfig): AxiosPromise<FormListResponse>;
 
     /**
      * 
@@ -10987,7 +11550,7 @@ export interface DefaultApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    formsGetHistory(requestParameters: DefaultApiFormsGetHistoryRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+    formsGetHistory(requestParameters: DefaultApiFormsGetHistoryRequest, options?: RawAxiosRequestConfig): AxiosPromise<FormHistoryResponse>;
 
     /**
      * 
@@ -10996,10 +11559,10 @@ export interface DefaultApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    formsGetSingle(requestParameters: DefaultApiFormsGetSingleRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+    formsGetSingle(requestParameters: DefaultApiFormsGetSingleRequest, options?: RawAxiosRequestConfig): AxiosPromise<FormResponse>;
 
     /**
-     * 
+     * Update an existing form. Fetch the form first, make your changes, and submit the updated `form` object with its name and elements. Include all existing elements you want to keep: elements omitted from the submitted list are removed. The response returns the updated form, or validation errors if the update is invalid.
      * @summary Update Form
      * @param {DefaultApiFormsUpdateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -11026,13 +11589,13 @@ export interface DefaultApiInterface {
     getAllBatches(requestParameters?: DefaultApiGetAllBatchesRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
 
     /**
-     * 
+     * With associations=true, each group\'s created_by preserves resource_id but returns null first_name, last_name and email for a human member who has not personally accessed this organization.
      * @summary Get a list of groups
      * @param {DefaultApiGetAllGroupsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    getAllGroups(requestParameters?: DefaultApiGetAllGroupsRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+    getAllGroups(requestParameters?: DefaultApiGetAllGroupsRequest, options?: RawAxiosRequestConfig): AxiosPromise<GetAllGroups200Response>;
 
     /**
      * 
@@ -11042,6 +11605,15 @@ export interface DefaultApiInterface {
      * @throws {RequiredError}
      */
     getAllMemberships(requestParameters: DefaultApiGetAllMembershipsRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+
+    /**
+     * Returns accessible record series with pagination metadata. Creator and editor objects are independently null for human members who have not personally accessed this organization; visible users keep the existing object representation.
+     * @summary Get a list of record series
+     * @param {DefaultApiGetAllRecordSeriesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    getAllRecordSeries(requestParameters?: DefaultApiGetAllRecordSeriesRequest, options?: RawAxiosRequestConfig): AxiosPromise<GetAllRecordSeries200Response>;
 
     /**
      * 
@@ -11062,7 +11634,7 @@ export interface DefaultApiInterface {
     getAllWorkflows(requestParameters?: DefaultApiGetAllWorkflowsRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
 
     /**
-     * 
+     * When resource is members, each membership\'s user and avatar are null until that member accesses the organization; email and role_name remain available. Name and device filters do not match unconfirmed members.
      * @summary Get Group Resource
      * @param {DefaultApiGetGroupResourceRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -11089,13 +11661,22 @@ export interface DefaultApiInterface {
     getSingleBatch(requestParameters: DefaultApiGetSingleBatchRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
 
     /**
-     * 
+     * With associations=true, created_by preserves resource_id but returns null first_name, last_name and email for a human member who has not personally accessed this organization.
      * @summary Get a group
      * @param {DefaultApiGetSingleGroupRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    getSingleGroup(requestParameters: DefaultApiGetSingleGroupRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+    getSingleGroup(requestParameters: DefaultApiGetSingleGroupRequest, options?: RawAxiosRequestConfig): AxiosPromise<GetSingleGroup200Response>;
+
+    /**
+     * Creator and editor objects are independently null for human members who have not personally accessed this organization; visible users keep the existing object representation.
+     * @summary Get a record series
+     * @param {DefaultApiGetSingleRecordSeriesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    getSingleRecordSeries(requestParameters: DefaultApiGetSingleRecordSeriesRequest, options?: RawAxiosRequestConfig): AxiosPromise<GetSingleRecordSeries200Response>;
 
     /**
      * 
@@ -11170,22 +11751,22 @@ export interface DefaultApiInterface {
     membershipsChangePermissions(requestParameters?: DefaultApiMembershipsChangePermissionsRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
 
     /**
-     * 
+     * Before a new member personally accesses the organization in the web app, names, sign-in, image and device details are null. API or mobile access alone does not confirm the membership. Searches by name or managed user name and device filters do not match unconfirmed members; email and role searches remain available.
      * @summary Get a list of memberships
      * @param {DefaultApiMembershipsGetAllRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    membershipsGetAll(requestParameters?: DefaultApiMembershipsGetAllRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+    membershipsGetAll(requestParameters?: DefaultApiMembershipsGetAllRequest, options?: RawAxiosRequestConfig): AxiosPromise<MembershipListResponse>;
 
     /**
-     * 
+     * Before a member accesses the organization, names, sign-in, image and device details are null.
      * @summary Get a membership
      * @param {DefaultApiMembershipsGetSingleRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    membershipsGetSingle(requestParameters: DefaultApiMembershipsGetSingleRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+    membershipsGetSingle(requestParameters: DefaultApiMembershipsGetSingleRequest, options?: RawAxiosRequestConfig): AxiosPromise<MembershipResponse>;
 
     /**
      * Retrieve metadata for a list of photos.
@@ -11251,13 +11832,13 @@ export interface DefaultApiInterface {
     photosThumbnailMetadata(requestParameters: DefaultApiPhotosThumbnailMetadataRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
 
     /**
-     * Upload a photo file to associate with a record.
+     * Upload a photo file to associate with a record using multipart/form-data with photo[access_key] and photo[file]. Let your HTTP client set the multipart Content-Type header and boundary. Supported formats are JPEG, PNG, GIF, TIFF, WebP, HEIC, and HEIF. The server detects the type from the actual file bytes rather than the filename, extension, or declared MIME type, and stores the detected content type. Unsupported content is rejected with a file validation error. A verified image with a valid new access key can create a photo. Uploading to an existing photo\'s access key requires update permission for that photo; an access key alone is not authorization. Both successful creation and authorized updates return 201 with photo metadata. Image processing occurs asynchronously.
      * @summary Upload a photo
      * @param {DefaultApiPhotosUploadRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    photosUpload(requestParameters?: DefaultApiPhotosUploadRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+    photosUpload(requestParameters: DefaultApiPhotosUploadRequest, options?: RawAxiosRequestConfig): AxiosPromise<SinglePhotoResponse>;
 
     /**
      * 
@@ -11278,22 +11859,22 @@ export interface DefaultApiInterface {
     projectsDelete(requestParameters: DefaultApiProjectsDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
 
     /**
-     * 
+     * When project manager names are enabled, a pending manager is shown as \'Awaiting user\'.
      * @summary Get a list of projects
      * @param {DefaultApiProjectsGetAllRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    projectsGetAll(requestParameters?: DefaultApiProjectsGetAllRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+    projectsGetAll(requestParameters?: DefaultApiProjectsGetAllRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectListResponse>;
 
     /**
-     * 
+     * When project manager names are enabled, a pending manager is shown as \'Awaiting user\'.
      * @summary Get a project
      * @param {DefaultApiProjectsGetSingleRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    projectsGetSingle(requestParameters: DefaultApiProjectsGetSingleRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+    projectsGetSingle(requestParameters: DefaultApiProjectsGetSingleRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectResponse>;
 
     /**
      * 
@@ -11302,7 +11883,7 @@ export interface DefaultApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    projectsUpdate(requestParameters: DefaultApiProjectsUpdateRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+    projectsUpdate(requestParameters: DefaultApiProjectsUpdateRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProjectResponse>;
 
     /**
      * Execute a Query API request using HTTP GET. Provide a SQL like query to query against your organization\'s data.
@@ -11575,16 +12156,16 @@ export interface DefaultApiInterface {
     updateGroupPermissions(requestParameters?: DefaultApiUpdateGroupPermissionsRequest, options?: RawAxiosRequestConfig): AxiosPromise<CreateGroup201Response>;
 
     /**
-     * You can use this to update parameters of a member, but this will not work if the member is apart of multiple organizations.
+     * You can use this to update parameters of a member, but this will not work if the member is a part of multiple organizations. Before a member accesses the organization, names, sign-in, image and device details in the response are null.
      * @summary Update a membership
      * @param {DefaultApiUpdateMembershipRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    updateMembership(requestParameters: DefaultApiUpdateMembershipRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+    updateMembership(requestParameters: DefaultApiUpdateMembershipRequest, options?: RawAxiosRequestConfig): AxiosPromise<MembershipResponse>;
 
     /**
-     * 
+     * A protected report template permits a status-only update or a full update that leaves protected content unchanged. Attempts to change protected content are rejected with HTTP 403, including any status change in the same request. Client-supplied protection fields are ignored.
      * @summary Update Report Template
      * @param {DefaultApiUpdateReportTemplateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -11608,7 +12189,7 @@ export interface DefaultApiInterface {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    usersGetUser(requestParameters?: DefaultApiUsersGetUserRequest, options?: RawAxiosRequestConfig): AxiosPromise<object>;
+    usersGetUser(requestParameters?: DefaultApiUsersGetUserRequest, options?: RawAxiosRequestConfig): AxiosPromise<UserResponse>;
 
     /**
      * Retrieve metadata for a list of videos.
@@ -12410,6 +12991,11 @@ export interface DefaultApiCreateMembershipRequest {
 
     readonly contentType?: string
 
+    /**
+     * Set to true to include the member\&#39;s layer_ids, project_ids, and form_ids in the response.
+     */
+    readonly associations?: boolean
+
     readonly membershipCreateRequest?: MembershipCreateRequest
 }
 
@@ -12467,6 +13053,11 @@ export interface DefaultApiDeleteMembershipRequest {
      */
     readonly membershipId: string
 
+    /**
+     * Set to true to include the member\&#39;s layer_ids, project_ids, and form_ids in the response.
+     */
+    readonly associations?: boolean
+
     readonly membershipDeleteRequest?: MembershipDeleteRequest
 }
 
@@ -12490,6 +13081,53 @@ export interface DefaultApiDeleteWorkflowRequest {
     readonly workflowId: string
 
     readonly accept?: string
+}
+
+/**
+ * Request parameters for exportsCreate operation in DefaultApi.
+ */
+export interface DefaultApiExportsCreateRequest {
+    readonly exportRequest: ExportRequest
+}
+
+/**
+ * Request parameters for exportsDelete operation in DefaultApi.
+ */
+export interface DefaultApiExportsDeleteRequest {
+    /**
+     * The unique identifier of the export.
+     */
+    readonly exportId: string
+}
+
+/**
+ * Request parameters for exportsGet operation in DefaultApi.
+ */
+export interface DefaultApiExportsGetRequest {
+    /**
+     * The unique identifier of the export.
+     */
+    readonly exportId: string
+}
+
+/**
+ * Request parameters for exportsList operation in DefaultApi.
+ */
+export interface DefaultApiExportsListRequest {
+    /**
+     * If present, exports are sorted newest first.
+     */
+    readonly newestFirst?: boolean
+
+    /**
+     * The page number requested.
+     */
+    readonly page?: number
+
+    /**
+     * The number of items to return per page (maximum 20).
+     */
+    readonly perPage?: number
 }
 
 /**
@@ -12679,7 +13317,7 @@ export interface DefaultApiGetAllGroupsRequest {
     readonly perPage?: string
 
     /**
-     * Set to &#x60;true&#x60; in order to see each group\&#39;s assigned &#x60;member_ids&#x60;, &#x60;layer_ids&#x60;, &#x60;project_ids&#x60; and &#x60;form_ids&#x60;
+     * Set to &#x60;true&#x60; to include assigned &#x60;member_ids&#x60;, &#x60;layer_ids&#x60;, &#x60;project_ids&#x60;, &#x60;form_ids&#x60; and the privacy-aware &#x60;created_by&#x60; profile.
      */
     readonly associations?: boolean
 }
@@ -12709,6 +13347,15 @@ export interface DefaultApiGetAllMembershipsRequest {
     readonly perPage?: number
 
     readonly accept?: string
+}
+
+/**
+ * Request parameters for getAllRecordSeries operation in DefaultApi.
+ */
+export interface DefaultApiGetAllRecordSeriesRequest {
+    readonly page?: number
+
+    readonly perPage?: number
 }
 
 /**
@@ -12816,9 +13463,16 @@ export interface DefaultApiGetSingleGroupRequest {
     readonly accept?: string
 
     /**
-     * Set to &#x60;true&#x60; in order to see each group\&#39;s assigned &#x60;member_ids&#x60;, &#x60;layer_ids&#x60;, &#x60;project_ids&#x60; and &#x60;form_ids&#x60;
+     * Set to &#x60;true&#x60; to include assigned &#x60;member_ids&#x60;, &#x60;layer_ids&#x60;, &#x60;project_ids&#x60;, &#x60;form_ids&#x60; and the privacy-aware &#x60;created_by&#x60; profile.
      */
     readonly associations?: boolean
+}
+
+/**
+ * Request parameters for getSingleRecordSeries operation in DefaultApi.
+ */
+export interface DefaultApiGetSingleRecordSeriesRequest {
+    readonly recordSeriesId: string
 }
 
 /**
@@ -12942,6 +13596,21 @@ export interface DefaultApiMembershipsGetAllRequest {
     readonly layerId?: string
 
     /**
+     * Provide any non-empty value to include recent device information. The value is null for an unconfirmed member.
+     */
+    readonly deviceInfo?: string
+
+    /**
+     * Include editing information. is_editable is false for an unconfirmed member.
+     */
+    readonly editingInfo?: string
+
+    /**
+     * Provide any non-empty value to include is_managed.
+     */
+    readonly managedInfo?: string
+
+    /**
      * The page number requested
      */
     readonly page?: number
@@ -12952,6 +13621,11 @@ export interface DefaultApiMembershipsGetAllRequest {
     readonly perPage?: number
 
     readonly accept?: string
+
+    /**
+     * Set to true to include the member\&#39;s layer_ids, project_ids, and form_ids in the response.
+     */
+    readonly associations?: boolean
 }
 
 /**
@@ -12964,6 +13638,26 @@ export interface DefaultApiMembershipsGetSingleRequest {
     readonly membershipId: string
 
     readonly accept?: string
+
+    /**
+     * Provide any non-empty value to include recent device information. The value is null for an unconfirmed member.
+     */
+    readonly deviceInfo?: string
+
+    /**
+     * Include editing information. is_editable is false for an unconfirmed member.
+     */
+    readonly editingInfo?: string
+
+    /**
+     * Provide any non-empty value to include is_managed.
+     */
+    readonly managedInfo?: string
+
+    /**
+     * Set to true to include the member\&#39;s layer_ids, project_ids, and form_ids in the response.
+     */
+    readonly associations?: boolean
 }
 
 /**
@@ -13083,9 +13777,17 @@ export interface DefaultApiPhotosThumbnailMetadataRequest {
  * Request parameters for photosUpload operation in DefaultApi.
  */
 export interface DefaultApiPhotosUploadRequest {
+    /**
+     * A client-generated UUID identifying the photo. A valid new access key creates a photo. Reusing an existing photo\\\&#39;s access key requires update permission for that photo; knowing its access key alone does not grant permission.
+     */
+    readonly photoAccessKey: string
+
     readonly accept?: string
 
-    readonly contentType?: string
+    /**
+     * The image file bytes. Required when creating a new photo; an existing photo can retain its current file if this field is omitted. Supported formats are JPEG, PNG, GIF, TIFF, WebP, HEIC, and HEIF. The server detects the image type from the actual bytes, not the filename, extension, or declared multipart MIME type, and stores the detected content type. Non-image or unsupported content is rejected even if declared as an image.
+     */
+    readonly photoFile?: File
 }
 
 /**
@@ -13095,6 +13797,11 @@ export interface DefaultApiProjectsCreateRequest {
     readonly accept?: string
 
     readonly contentType?: string
+
+    /**
+     * Set to true to include project_manager_id, group_ids, and member_ids in project responses.
+     */
+    readonly associations?: boolean
 
     readonly projectRequest?: ProjectRequest
 }
@@ -13109,6 +13816,11 @@ export interface DefaultApiProjectsDeleteRequest {
     readonly projectId: string
 
     readonly accept?: string
+
+    /**
+     * Set to true to include project_manager_id, group_ids, and member_ids in project responses.
+     */
+    readonly associations?: boolean
 }
 
 /**
@@ -13126,6 +13838,11 @@ export interface DefaultApiProjectsGetAllRequest {
     readonly perPage?: number
 
     readonly accept?: string
+
+    /**
+     * Set to true to include project_manager_id, group_ids, and member_ids in project responses.
+     */
+    readonly associations?: boolean
 }
 
 /**
@@ -13138,6 +13855,11 @@ export interface DefaultApiProjectsGetSingleRequest {
     readonly projectId: string
 
     readonly accept?: string
+
+    /**
+     * Set to true to include project_manager_id, group_ids, and member_ids in project responses.
+     */
+    readonly associations?: boolean
 }
 
 /**
@@ -13152,6 +13874,11 @@ export interface DefaultApiProjectsUpdateRequest {
     readonly accept?: string
 
     readonly contentType?: string
+
+    /**
+     * Set to true to include project_manager_id, group_ids, and member_ids in project responses.
+     */
+    readonly associations?: boolean
 
     readonly projectRequest?: ProjectRequest
 }
@@ -13766,6 +14493,11 @@ export interface DefaultApiUpdateMembershipRequest {
      */
     readonly membershipId: string
 
+    /**
+     * Set to true to include the member\&#39;s layer_ids, project_ids, and form_ids in the response.
+     */
+    readonly associations?: boolean
+
     readonly membershipUpdateRequest?: MembershipUpdateRequest
 }
 
@@ -13778,7 +14510,7 @@ export interface DefaultApiUpdateReportTemplateRequest {
      */
     readonly id: string
 
-    readonly reportTemplateRequest?: ReportTemplateRequest
+    readonly updateReportTemplateRequest?: UpdateReportTemplateRequest
 }
 
 /**
@@ -14287,7 +15019,7 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * 
+     * Activity by a login-enabled member who has not yet accessed the organization is excluded. Activity recorded before access remains hidden if that membership is removed before the member accesses the organization.
      * @summary Get a list of audit logs
      * @param {DefaultApiAuditLogsGetAllRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -14298,7 +15030,7 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * 
+     * Activity by a login-enabled member who has not yet accessed the organization is hidden and returns 404. Activity recorded before access remains hidden if that membership is removed before the member accesses the organization.
      * @summary Get an audit log
      * @param {DefaultApiAuditLogsGetSingleRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -14309,7 +15041,7 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * 
+     * A login-enabled member must access the organization before another user can create an authorization for them. This restriction does not apply to non-login system users.
      * @summary Create an authorization
      * @param {DefaultApiAuthorizationsCreateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -14320,7 +15052,7 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * 
+     * For a member who has not yet accessed the organization, user_name and usage details in the response are null.
      * @summary Delete an authorization
      * @param {DefaultApiAuthorizationsDeleteRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -14331,7 +15063,7 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * 
+     * For members who have not yet accessed the organization, user_name and usage details are null. Sorting by last_used_at places hidden and null activity after visible activity in both directions.
      * @summary Get a list of authorizations
      * @param {DefaultApiAuthorizationsGetAllRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -14342,7 +15074,7 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * 
+     * For a member who has not yet accessed the organization, user_name and usage details are null.
      * @summary Get an authorization
      * @param {DefaultApiAuthorizationsGetSingleRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -14353,7 +15085,7 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * 
+     * For a member who has not yet accessed the organization, user_name and usage details in the response are null.
      * @summary Update Authorization
      * @param {DefaultApiAuthorizationsUpdateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -14364,7 +15096,7 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * 
+     * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
      * @summary Close Changeset
      * @param {DefaultApiChangesetsCloseRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -14375,7 +15107,7 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * 
+     * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
      * @summary Create a changeset
      * @param {DefaultApiChangesetsCreateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -14386,7 +15118,7 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * 
+     * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
      * @summary Get a list of changesets
      * @param {DefaultApiChangesetsGetAllRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -14397,7 +15129,7 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * 
+     * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
      * @summary Get a changeset
      * @param {DefaultApiChangesetsGetSingleRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -14408,7 +15140,7 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * 
+     * Creator, updater and closer names, and creator avatar and Gravatar fields, are null while the corresponding member has not accessed the organization. User IDs remain available.
      * @summary Update Changeset
      * @param {DefaultApiChangesetsUpdateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -14573,18 +15305,18 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * 
+     * A newly created member\'s names, sign-in, image and device details remain hidden until the member personally accesses the organization in the web app.
      * @summary Create a membership
      * @param {DefaultApiCreateMembershipRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     public createMembership(requestParameters: DefaultApiCreateMembershipRequest = {}, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).createMembership(requestParameters.accept, requestParameters.contentType, requestParameters.membershipCreateRequest, options).then((request) => request(this.axios, this.basePath));
+        return DefaultApiFp(this.configuration).createMembership(requestParameters.accept, requestParameters.contentType, requestParameters.associations, requestParameters.membershipCreateRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * 
+     * The server ignores client-supplied protection fields. Creating a copy of a protected template produces an editable template.
      * @summary Create a report template
      * @param {DefaultApiCreateReportTemplateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -14628,14 +15360,14 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * 
+     * Before a member accesses the organization, names, sign-in, image and device details in the response are null.
      * @summary Delete a membership
      * @param {DefaultApiDeleteMembershipRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     public deleteMembership(requestParameters: DefaultApiDeleteMembershipRequest, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).deleteMembership(requestParameters.membershipId, requestParameters.membershipDeleteRequest, options).then((request) => request(this.axios, this.basePath));
+        return DefaultApiFp(this.configuration).deleteMembership(requestParameters.membershipId, requestParameters.associations, requestParameters.membershipDeleteRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -14658,6 +15390,50 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
      */
     public deleteWorkflow(requestParameters: DefaultApiDeleteWorkflowRequest, options?: RawAxiosRequestConfig) {
         return DefaultApiFp(this.configuration).deleteWorkflow(requestParameters.workflowId, requestParameters.accept, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Trigger a data export. The export is processed asynchronously: the response returns immediately, so poll Get an export until `state` is `completed` (or `failed`), then download the file from the `file` URL.
+     * @summary Create an export
+     * @param {DefaultApiExportsCreateRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public exportsCreate(requestParameters: DefaultApiExportsCreateRequest, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).exportsCreate(requestParameters.exportRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Cancel a running export. The export is marked as `failed` and returned in the response.
+     * @summary Cancel an export
+     * @param {DefaultApiExportsDeleteRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public exportsDelete(requestParameters: DefaultApiExportsDeleteRequest, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).exportsDelete(requestParameters.exportId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Retrieve an export. When `state` is `completed`, the `file` attribute contains a download URL for the exported file.
+     * @summary Get an export
+     * @param {DefaultApiExportsGetRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public exportsGet(requestParameters: DefaultApiExportsGetRequest, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).exportsGet(requestParameters.exportId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * List the data exports you have created. Exports expire 7 days after they are created, and expired exports are not returned.
+     * @summary List exports
+     * @param {DefaultApiExportsListRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public exportsList(requestParameters: DefaultApiExportsListRequest = {}, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).exportsList(requestParameters.newestFirst, requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -14727,7 +15503,7 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * 
+     * Update an existing form. Fetch the form first, make your changes, and submit the updated `form` object with its name and elements. Include all existing elements you want to keep: elements omitted from the submitted list are removed. The response returns the updated form, or validation errors if the update is invalid.
      * @summary Update Form
      * @param {DefaultApiFormsUpdateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -14760,7 +15536,7 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * 
+     * With associations=true, each group\'s created_by preserves resource_id but returns null first_name, last_name and email for a human member who has not personally accessed this organization.
      * @summary Get a list of groups
      * @param {DefaultApiGetAllGroupsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -14779,6 +15555,17 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
      */
     public getAllMemberships(requestParameters: DefaultApiGetAllMembershipsRequest, options?: RawAxiosRequestConfig) {
         return DefaultApiFp(this.configuration).getAllMemberships(requestParameters.type, requestParameters.objectId, requestParameters.page, requestParameters.perPage, requestParameters.accept, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns accessible record series with pagination metadata. Creator and editor objects are independently null for human members who have not personally accessed this organization; visible users keep the existing object representation.
+     * @summary Get a list of record series
+     * @param {DefaultApiGetAllRecordSeriesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getAllRecordSeries(requestParameters: DefaultApiGetAllRecordSeriesRequest = {}, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).getAllRecordSeries(requestParameters.page, requestParameters.perPage, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -14804,7 +15591,7 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * 
+     * When resource is members, each membership\'s user and avatar are null until that member accesses the organization; email and role_name remain available. Name and device filters do not match unconfirmed members.
      * @summary Get Group Resource
      * @param {DefaultApiGetGroupResourceRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -14837,7 +15624,7 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * 
+     * With associations=true, created_by preserves resource_id but returns null first_name, last_name and email for a human member who has not personally accessed this organization.
      * @summary Get a group
      * @param {DefaultApiGetSingleGroupRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -14845,6 +15632,17 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
      */
     public getSingleGroup(requestParameters: DefaultApiGetSingleGroupRequest, options?: RawAxiosRequestConfig) {
         return DefaultApiFp(this.configuration).getSingleGroup(requestParameters.groupId, requestParameters.accept, requestParameters.associations, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Creator and editor objects are independently null for human members who have not personally accessed this organization; visible users keep the existing object representation.
+     * @summary Get a record series
+     * @param {DefaultApiGetSingleRecordSeriesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getSingleRecordSeries(requestParameters: DefaultApiGetSingleRecordSeriesRequest, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).getSingleRecordSeries(requestParameters.recordSeriesId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -14936,25 +15734,25 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * 
+     * Before a new member personally accesses the organization in the web app, names, sign-in, image and device details are null. API or mobile access alone does not confirm the membership. Searches by name or managed user name and device filters do not match unconfirmed members; email and role searches remain available.
      * @summary Get a list of memberships
      * @param {DefaultApiMembershipsGetAllRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     public membershipsGetAll(requestParameters: DefaultApiMembershipsGetAllRequest = {}, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).membershipsGetAll(requestParameters.formId, requestParameters.projectId, requestParameters.layerId, requestParameters.page, requestParameters.perPage, requestParameters.accept, options).then((request) => request(this.axios, this.basePath));
+        return DefaultApiFp(this.configuration).membershipsGetAll(requestParameters.formId, requestParameters.projectId, requestParameters.layerId, requestParameters.deviceInfo, requestParameters.editingInfo, requestParameters.managedInfo, requestParameters.page, requestParameters.perPage, requestParameters.accept, requestParameters.associations, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * 
+     * Before a member accesses the organization, names, sign-in, image and device details are null.
      * @summary Get a membership
      * @param {DefaultApiMembershipsGetSingleRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     public membershipsGetSingle(requestParameters: DefaultApiMembershipsGetSingleRequest, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).membershipsGetSingle(requestParameters.membershipId, requestParameters.accept, options).then((request) => request(this.axios, this.basePath));
+        return DefaultApiFp(this.configuration).membershipsGetSingle(requestParameters.membershipId, requestParameters.accept, requestParameters.deviceInfo, requestParameters.editingInfo, requestParameters.managedInfo, requestParameters.associations, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -15035,14 +15833,14 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * Upload a photo file to associate with a record.
+     * Upload a photo file to associate with a record using multipart/form-data with photo[access_key] and photo[file]. Let your HTTP client set the multipart Content-Type header and boundary. Supported formats are JPEG, PNG, GIF, TIFF, WebP, HEIC, and HEIF. The server detects the type from the actual file bytes rather than the filename, extension, or declared MIME type, and stores the detected content type. Unsupported content is rejected with a file validation error. A verified image with a valid new access key can create a photo. Uploading to an existing photo\'s access key requires update permission for that photo; an access key alone is not authorization. Both successful creation and authorized updates return 201 with photo metadata. Image processing occurs asynchronously.
      * @summary Upload a photo
      * @param {DefaultApiPhotosUploadRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public photosUpload(requestParameters: DefaultApiPhotosUploadRequest = {}, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).photosUpload(requestParameters.accept, requestParameters.contentType, options).then((request) => request(this.axios, this.basePath));
+    public photosUpload(requestParameters: DefaultApiPhotosUploadRequest, options?: RawAxiosRequestConfig) {
+        return DefaultApiFp(this.configuration).photosUpload(requestParameters.photoAccessKey, requestParameters.accept, requestParameters.photoFile, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -15053,7 +15851,7 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
      * @throws {RequiredError}
      */
     public projectsCreate(requestParameters: DefaultApiProjectsCreateRequest = {}, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).projectsCreate(requestParameters.accept, requestParameters.contentType, requestParameters.projectRequest, options).then((request) => request(this.axios, this.basePath));
+        return DefaultApiFp(this.configuration).projectsCreate(requestParameters.accept, requestParameters.contentType, requestParameters.associations, requestParameters.projectRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -15064,29 +15862,29 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
      * @throws {RequiredError}
      */
     public projectsDelete(requestParameters: DefaultApiProjectsDeleteRequest, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).projectsDelete(requestParameters.projectId, requestParameters.accept, options).then((request) => request(this.axios, this.basePath));
+        return DefaultApiFp(this.configuration).projectsDelete(requestParameters.projectId, requestParameters.accept, requestParameters.associations, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * 
+     * When project manager names are enabled, a pending manager is shown as \'Awaiting user\'.
      * @summary Get a list of projects
      * @param {DefaultApiProjectsGetAllRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     public projectsGetAll(requestParameters: DefaultApiProjectsGetAllRequest = {}, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).projectsGetAll(requestParameters.page, requestParameters.perPage, requestParameters.accept, options).then((request) => request(this.axios, this.basePath));
+        return DefaultApiFp(this.configuration).projectsGetAll(requestParameters.page, requestParameters.perPage, requestParameters.accept, requestParameters.associations, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * 
+     * When project manager names are enabled, a pending manager is shown as \'Awaiting user\'.
      * @summary Get a project
      * @param {DefaultApiProjectsGetSingleRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     public projectsGetSingle(requestParameters: DefaultApiProjectsGetSingleRequest, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).projectsGetSingle(requestParameters.projectId, requestParameters.accept, options).then((request) => request(this.axios, this.basePath));
+        return DefaultApiFp(this.configuration).projectsGetSingle(requestParameters.projectId, requestParameters.accept, requestParameters.associations, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -15097,7 +15895,7 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
      * @throws {RequiredError}
      */
     public projectsUpdate(requestParameters: DefaultApiProjectsUpdateRequest, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).projectsUpdate(requestParameters.projectId, requestParameters.accept, requestParameters.contentType, requestParameters.projectRequest, options).then((request) => request(this.axios, this.basePath));
+        return DefaultApiFp(this.configuration).projectsUpdate(requestParameters.projectId, requestParameters.accept, requestParameters.contentType, requestParameters.associations, requestParameters.projectRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -15431,25 +16229,25 @@ export class DefaultApi extends BaseAPI implements DefaultApiInterface {
     }
 
     /**
-     * You can use this to update parameters of a member, but this will not work if the member is apart of multiple organizations.
+     * You can use this to update parameters of a member, but this will not work if the member is a part of multiple organizations. Before a member accesses the organization, names, sign-in, image and device details in the response are null.
      * @summary Update a membership
      * @param {DefaultApiUpdateMembershipRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     public updateMembership(requestParameters: DefaultApiUpdateMembershipRequest, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).updateMembership(requestParameters.membershipId, requestParameters.membershipUpdateRequest, options).then((request) => request(this.axios, this.basePath));
+        return DefaultApiFp(this.configuration).updateMembership(requestParameters.membershipId, requestParameters.associations, requestParameters.membershipUpdateRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
-     * 
+     * A protected report template permits a status-only update or a full update that leaves protected content unchanged. Attempts to change protected content are rejected with HTTP 403, including any status change in the same request. Client-supplied protection fields are ignored.
      * @summary Update Report Template
      * @param {DefaultApiUpdateReportTemplateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     public updateReportTemplate(requestParameters: DefaultApiUpdateReportTemplateRequest, options?: RawAxiosRequestConfig) {
-        return DefaultApiFp(this.configuration).updateReportTemplate(requestParameters.id, requestParameters.reportTemplateRequest, options).then((request) => request(this.axios, this.basePath));
+        return DefaultApiFp(this.configuration).updateReportTemplate(requestParameters.id, requestParameters.updateReportTemplateRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
