@@ -925,6 +925,12 @@ describe('FulcrumClient', () => {
         await client.reportTemplates.create({});
         expect(client.client.createReportTemplate).toHaveBeenCalled();
 
+        await client.reportTemplates.update('template-123');
+        expect(client.client.updateReportTemplate).toHaveBeenCalledWith({
+          id: 'template-123',
+          updateReportTemplateRequest: undefined,
+        });
+
         await client.reportTemplates.update('template-123', {});
         expect(client.client.updateReportTemplate).toHaveBeenCalled();
 
@@ -1076,6 +1082,17 @@ describe('FulcrumClient', () => {
         expect(client.client.photosUpload).toHaveBeenCalledWith({
           accept: 'application/json',
           photoAccessKey: '550e8400-e29b-41d4-a716-446655440000',
+        });
+
+        const photoFile = new File(['image-bytes'], 'photo.jpg', { type: 'image/jpeg' });
+        await client.photos.upload({
+          photoAccessKey: '550e8400-e29b-41d4-a716-446655440000',
+          photoFile,
+        });
+        expect(client.client.photosUpload).toHaveBeenCalledWith({
+          accept: 'application/json',
+          photoAccessKey: '550e8400-e29b-41d4-a716-446655440000',
+          photoFile,
         });
       });
     });
