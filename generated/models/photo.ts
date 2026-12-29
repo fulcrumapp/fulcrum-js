@@ -88,7 +88,7 @@ export interface Photo {
      */
     'exif'?: { [key: string]: any; };
     /**
-     * Display name of user who created the photo
+     * Display name of user who created the photo; null if the member has not accessed the organization.
      */
     'created_by'?: string;
     /**
@@ -96,7 +96,7 @@ export interface Photo {
      */
     'created_by_id'?: string;
     /**
-     * Display name of user who last updated the photo
+     * Display name of user who last updated the photo; null if the member has not accessed the organization.
      */
     'updated_by'?: string;
     /**

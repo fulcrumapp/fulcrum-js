@@ -1,4 +1,9 @@
 import { FulcrumClient, FulcrumRegion } from '../src/client';
+import type {
+  ReportTemplateRequestReportTemplateStatusEnum,
+  ReportTemplateRequestReportTemplateTypeEnum,
+  UpdateReportTemplateRequestAnyOfReportTemplateStatusEnum,
+} from '../generated/dist/index.js';
 
 // Mock the generated API
 jest.mock('../generated/dist/index.js', () => {
@@ -920,8 +925,50 @@ describe('FulcrumClient', () => {
         await client.reportTemplates.create({});
         expect(client.client.createReportTemplate).toHaveBeenCalled();
 
+        await client.reportTemplates.update('template-123');
+        expect(client.client.updateReportTemplate).toHaveBeenCalledWith({
+          id: 'template-123',
+          updateReportTemplateRequest: undefined,
+        });
+
         await client.reportTemplates.update('template-123', {});
         expect(client.client.updateReportTemplate).toHaveBeenCalled();
+
+        await client.reportTemplates.update('template-123', {
+          updateReportTemplateRequest: {
+            report_template: {
+              status: 'inactive' as UpdateReportTemplateRequestAnyOfReportTemplateStatusEnum,
+            },
+          },
+        });
+        expect(client.client.updateReportTemplate).toHaveBeenCalledWith({
+          id: 'template-123',
+          updateReportTemplateRequest: {
+            report_template: { status: 'inactive' },
+          },
+        });
+
+        await client.reportTemplates.update('template-123', {
+          updateReportTemplateRequest: {
+            report_template: {
+              name: 'Updated Template',
+              body: '<p>Body</p>',
+              header: '',
+              footer: '',
+              styles: '',
+              script: '',
+              status: 'active' as ReportTemplateRequestReportTemplateStatusEnum,
+              type: 'advanced' as ReportTemplateRequestReportTemplateTypeEnum,
+              config: '{}',
+            },
+          },
+        });
+        expect(client.client.updateReportTemplate).toHaveBeenCalledWith({
+          id: 'template-123',
+          updateReportTemplateRequest: expect.objectContaining({
+            report_template: expect.objectContaining({ name: 'Updated Template' }),
+          }),
+        });
 
         await client.reportTemplates.delete('template-123');
         expect(client.client.deleteReportTemplate).toHaveBeenCalled();
@@ -1031,8 +1078,22 @@ describe('FulcrumClient', () => {
         await client.photos.getThumbnailFile('photo-123');
         expect(client.client.photosThumbnailFile).toHaveBeenCalled();
 
-        await client.photos.upload({});
-        expect(client.client.photosUpload).toHaveBeenCalled();
+        await client.photos.upload({ photoAccessKey: '550e8400-e29b-41d4-a716-446655440000' });
+        expect(client.client.photosUpload).toHaveBeenCalledWith({
+          accept: 'application/json',
+          photoAccessKey: '550e8400-e29b-41d4-a716-446655440000',
+        });
+
+        const photoFile = new File(['image-bytes'], 'photo.jpg', { type: 'image/jpeg' });
+        await client.photos.upload({
+          photoAccessKey: '550e8400-e29b-41d4-a716-446655440000',
+          photoFile,
+        });
+        expect(client.client.photosUpload).toHaveBeenCalledWith({
+          accept: 'application/json',
+          photoAccessKey: '550e8400-e29b-41d4-a716-446655440000',
+          photoFile,
+        });
       });
     });
 

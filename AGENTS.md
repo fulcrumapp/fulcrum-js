@@ -57,10 +57,15 @@ src/
 └── index.ts          # Barrel exports
 ```
 
-#### Generated Code (NOT COMMITTED)
+#### Generated Code (COMMITTED to git)
 
 ```text
 generated/            # OpenAPI-generated TypeScript client
+```
+
+#### Build Outputs (NOT COMMITTED)
+
+```text
 dist/                 # Build outputs
 coverage/             # Test coverage reports
 ```

@@ -13,6 +13,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { AuthorizationRequestAuthorizationTimeout } from './authorization-request-authorization-timeout.js';
 
 export interface AuthorizationRequestAuthorization {
     /**
@@ -20,12 +23,13 @@ export interface AuthorizationRequestAuthorization {
      */
     'organization_id': string;
     /**
+     * ID of the user for whom to create the authorization. Creating an authorization for another organization member requires the can_manage_roles permission; the target must not belong to another organization, and a login-enabled target must have accessed this organization.
+     */
+    'user_id'?: string;
+    /**
      * Note about this authorization
      */
     'note'?: string;
-    /**
-     * Timeout in milliseconds
-     */
-    'timeout'?: number;
+    'timeout'?: AuthorizationRequestAuthorizationTimeout;
 }
 

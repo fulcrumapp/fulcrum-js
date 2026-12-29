@@ -31,8 +31,14 @@ export interface ModelRecord {
     'updated_at'?: string;
     'client_created_at'?: string;
     'client_updated_at'?: string;
+    /**
+     * Null if the member has not accessed the organization.
+     */
     'created_by'?: string;
     'created_by_id'?: string;
+    /**
+     * Null if the member has not accessed the organization.
+     */
     'updated_by'?: string;
     'updated_by_id'?: string;
     'created_location'?: AuditLocation;
@@ -43,6 +49,9 @@ export interface ModelRecord {
     'form_id'?: string;
     'project_id'?: string;
     'record_series_id'?: string;
+    /**
+     * Null if the member has not accessed the organization.
+     */
     'assigned_to'?: string;
     'assigned_to_id'?: string;
     /**

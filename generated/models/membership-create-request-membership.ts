@@ -31,5 +31,9 @@ export interface MembershipCreateRequestMembership {
      * ID of the role to assign
      */
     'role_id'?: string;
+    /**
+     * Whether to create a managed member. An explicit value overrides the default. When omitted, the member is managed only if SAML is enabled for the organization\'s subscription and the organization has a configured domain. The subscription\'s effective SAML setting includes its plan default.
+     */
+    'is_managed'?: boolean;
 }
 

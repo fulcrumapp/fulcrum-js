@@ -15,7 +15,7 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { FormElement } from './form-element.js';
+import type { FormElementRequest } from './form-element-request.js';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { FormStatusField } from './form-status-field.js';
@@ -35,7 +35,7 @@ export interface FormBody {
     /**
      * Ordered list of form elements (fields, sections, repeatables, labels, etc.)
      */
-    'elements': Array<FormElement>;
+    'elements': Array<FormElementRequest>;
     /**
      * Configuration for the built-in status field. For new forms, omit this property to use the default status field settings. For updates, omit this property to preserve the form\'s existing status field configuration. Set it to null to clear the status field.
      */
@@ -76,6 +76,10 @@ export interface FormBody {
      * When true, this form is hidden from the Fulcrum dashboard
      */
     'hidden_on_dashboard'?: boolean;
+    /**
+     * Whether Audio FastFill is enabled for this form. The feature must be enabled for the organization\'s subscription
+     */
+    'fastfill_audio_enabled'?: boolean;
 }
 
 export enum FormBodyGeometryTypesEnum {

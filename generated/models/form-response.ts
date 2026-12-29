@@ -15,12 +15,12 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { FormResponseForm } from './form-response-form.js';
+import type { FormData } from './form-data.js';
 
 /**
  * Response containing a single form object
  */
 export interface FormResponse {
-    'form'?: FormResponseForm;
+    'form'?: FormData;
 }
 

@@ -64,6 +64,10 @@ export interface ReportTemplate {
      */
     'type'?: ReportTemplateTypeEnum;
     /**
+     * Whether the report template\'s content is protected from updates. Authorized users can still change its status or delete it.
+     */
+    'readonly'?: boolean;
+    /**
      * The ID of the form this report template is associated with
      */
     'form_id'?: string | null;
@@ -76,7 +80,7 @@ export interface ReportTemplate {
      */
     'updated_at'?: string;
     /**
-     * Display name of the user who created the report template
+     * Display name of the user who created the report template; null if the member has not accessed the organization.
      */
     'created_by'?: string;
     /**
@@ -84,7 +88,7 @@ export interface ReportTemplate {
      */
     'created_by_id'?: string;
     /**
-     * Display name of the user who last updated the report template
+     * Display name of the user who last updated the report template; null if the member has not accessed the organization.
      */
     'updated_by'?: string;
     /**

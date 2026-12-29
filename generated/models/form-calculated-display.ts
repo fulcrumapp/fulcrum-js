@@ -19,7 +19,7 @@
  */
 export interface FormCalculatedDisplay {
     /**
-     * Display rendering style
+     * Calculated value display style. Use `text` for text results; `string` is the OpenAPI/JSON Schema type, not a supported style.
      */
     'style'?: FormCalculatedDisplayStyleEnum;
     /**
@@ -29,10 +29,10 @@ export interface FormCalculatedDisplay {
 }
 
 export enum FormCalculatedDisplayStyleEnum {
+    Text = 'text',
     Number = 'number',
-    Currency = 'currency',
     Date = 'date',
-    String = 'string'
+    Currency = 'currency'
 }
 
 

@@ -19,10 +19,13 @@ import type { FormBaseElement } from './form-base-element.js';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { FormElementCondition } from './form-element-condition.js';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { PhotoFastFillSettingsResponse } from './photo-fast-fill-settings-response.js';
 
 /**
  * @type FormPhotoFieldElement
- * A photo capture field. Stores one or more photos per record.
+ * A photo capture field. Stores one or more photos per record. The example uses Fill any field (`generic`).
  */
 export type FormPhotoFieldElement = FormBaseElement;
 

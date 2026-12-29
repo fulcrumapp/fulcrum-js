@@ -136,8 +136,14 @@ import type {
   RecordRequest,
   FormRequest,
   ProjectRequest,
+  ReportTemplateRequest,
+  UpdateReportTemplateRequest,
   WebhookRequest,
 } from '../generated/dist/index.js';
+
+type ReportTemplateUpdateParams = Omit<DefaultApiUpdateReportTemplateRequest, 'id' | 'updateReportTemplateRequest'> & {
+  updateReportTemplateRequest?: UpdateReportTemplateRequest | ReportTemplateRequest;
+};
 
 /**
  * Data residency regions for Fulcrum
@@ -1206,7 +1212,7 @@ export class FulcrumClient {
     getAll: (params?: DefaultApiGetAllReportTemplatesRequest) => Promise<unknown>;
     getById: (id: string, params?: Omit<DefaultApiGetSingleReportTemplateRequest, 'id'>) => Promise<unknown>;
     create: (params?: DefaultApiCreateReportTemplateRequest) => Promise<unknown>;
-    update: (id: string, params?: Omit<DefaultApiUpdateReportTemplateRequest, 'id'>) => Promise<unknown>;
+    update: (id: string, params?: ReportTemplateUpdateParams) => Promise<unknown>;
     delete: (id: string, params?: Omit<DefaultApiDeleteReportTemplateRequest, 'id'>) => Promise<unknown>;
   } {
     const api = this.api;
@@ -1230,11 +1236,12 @@ export class FulcrumClient {
           api.createReportTemplate(params),
         ),
 
-      update: (id: string, params: Omit<DefaultApiUpdateReportTemplateRequest, 'id'> = {}) =>
+      update: (id: string, params: ReportTemplateUpdateParams = {}) =>
         this.withSpan('ReportTemplates.update', () =>
           api.updateReportTemplate({
             id,
-            ...params,
+            // OpenAPI Generator 7.25.0 drops ReportTemplateRequest from the anyOf union.
+            updateReportTemplateRequest: params.updateReportTemplateRequest as UpdateReportTemplateRequest | undefined,
           }),
           { 'fulcrum.report_template_id': id },
         ),
@@ -1377,7 +1384,7 @@ export class FulcrumClient {
     getLargeMetadata: (photoId: string, params?: Omit<DefaultApiPhotosLargeMetadataRequest, 'photoId' | 'accept'>) => Promise<unknown>;
     getThumbnailFile: (photoId: string, params?: Omit<DefaultApiPhotosThumbnailFileRequest, 'photoId' | 'accept'>) => Promise<unknown>;
     getThumbnailMetadata: (photoId: string, params?: Omit<DefaultApiPhotosThumbnailMetadataRequest, 'photoId' | 'accept'>) => Promise<unknown>;
-    upload: (params?: Omit<DefaultApiPhotosUploadRequest, 'accept' | 'contentType'>) => Promise<unknown>;
+    upload: (params: Omit<DefaultApiPhotosUploadRequest, 'accept'>) => Promise<unknown>;
   } {
     const api = this.api;
     return {
@@ -1446,11 +1453,10 @@ export class FulcrumClient {
           { 'fulcrum.photo_id': photoId },
         ),
 
-      upload: (params: Omit<DefaultApiPhotosUploadRequest, 'accept' | 'contentType'> = {}) =>
+      upload: (params: Omit<DefaultApiPhotosUploadRequest, 'accept'>) =>
         this.withSpan('Photos.upload', () =>
           api.photosUpload({
             accept: 'application/json',
-            contentType: 'application/json',
             ...params,
           }),
         ),

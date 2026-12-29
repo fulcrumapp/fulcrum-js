@@ -52,7 +52,7 @@ export interface Audio {
      */
     'updated_at'?: string;
     /**
-     * Display name of the user who created the audio
+     * Display name of the user who created the audio; null if the member has not accessed the organization.
      */
     'created_by'?: string;
     /**
@@ -60,7 +60,7 @@ export interface Audio {
      */
     'created_by_id'?: string;
     /**
-     * Display name of the user who last updated the audio
+     * Display name of the user who last updated the audio; null if the member has not accessed the organization.
      */
     'updated_by'?: string;
     /**
